@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="earth" data-font="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#15803d" />
+  <meta name="description" content="SANATAN - your mobile-first digital mandir for daily devotion." />
+  <title>SANATAN – Your Digital Mandir</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <!-- Google Fonts for Devanagari & English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Yatra+One&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ============================================
+       THEME DESIGN TOKENS (Earth=Green, Ocean, Bhagwa)
+       ============================================ */
+    :root, [data-theme="earth"] {
+      --bg-main: #F2F7F3;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #E3EFE6;
+      --bg-accent-soft: #D1FAE5;
+      --text-main: #143322;
+      --text-muted: #3F634D;
+      --accent: #15803D;
+      --accent-dark: #166534;
+      --accent-text: #FFFFFF;
+      --border: #C2DEC9;
+      --shadow: 0 10px 30px -10px rgba(20, 83, 45, 0.14);
+      --hero-grad: linear-gradient(135deg, #F4FAF5 0%, #DCFCE7 55%, #FEF3C7 100%);
+      --mandala-color: rgba(21, 128, 61, 0.09);
+    }
+
+    [data-theme="ocean"] {
+      --bg-main: #0C1E2E;
+      --bg-surface: #132A3E;
+      --bg-soft: #1A364F;
+      --bg-accent-soft: rgba(13, 148, 136, 0.22);
+      --text-main: #F0F9FF;
+      --text-muted: #93C5FD;
+      --accent: #0D9488;
+      --accent-dark: #22D3EE;
+      --accent-text: #FFFFFF;
+      --border: #1E4968;
+      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+      --hero-grad: linear-gradient(135deg, #0F2940 0%, #134E4A 65%, #0E7490 100%);
+      --mandala-color: rgba(34, 211, 238, 0.08);
+    }
+
+    [data-theme="bhagwa"] {
+      --bg-main: #FFF7ED;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #FFEDD5;
+      --bg-accent-soft: #FED7AA;
+      --text-main: #431407;
+      --text-muted: #9A3412;
+      --accent: #EA580C;
+      --accent-dark: #C2410C;
+      --accent-text: #FFFFFF;
+      --border: #FDBA74;
+      --shadow: 0 10px 30px -10px rgba(234, 88, 12, 0.18);
+      --hero-grad: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 55%, #FDBA74 100%);
+      --mandala-color: rgba(234, 88, 12, 0.09);
+    }
+
+    /* High Contrast Override */
+    .high-contrast {
+      --bg-main: #000000 !important;
+      --bg-surface: #111111 !important;
+      --bg-soft: #1F1F1F !important;
+      --bg-accent-soft: #332200 !important;
+      --text-main: #FFFFFF !important;
+      --text-muted: #FFE082 !important;
+      --accent: #FFB300 !important;
+      --accent-dark: #FFD54F !important;
+      --accent-text: #000000 !important;
+      --border: #FFD54F !important;
+      --hero-grad: linear-gradient(135deg, #111111 0%, #222222 100%) !important;
+    }
+
+    /* Font Size Modes */
+    [data-font="normal"] { font-size: 16px; }
+    [data-font="large"] { font-size: 18px; }
+    [data-font="xlarge"] { font-size: 20px; }
+    [data-font="max"] { font-size: 22px; }
+
+    /* Senior Mode Enhancements */
+    .senior-mode button, .senior-mode a, .senior-mode select {
+      min-height: 52px;
+      font-weight: 600 !important;
+    }
+    .senior-mode .card-base {
+      border-width: 2px !important;
+    }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+    .font-serif-title { font-family: 'Playfair Display', 'Noto Sans Devanagari', serif; }
+    .font-devanagari { font-family: 'Noto Sans Devanagari', sans-serif; }
+    .font-temple { font-family: 'Yatra One', 'Noto Sans Devanagari', cursive; }
+
+    .card-base {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+    }
+    .card-soft {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-radius: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover { background-color: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      background-color: var(--bg-surface);
+      border-radius: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-surface {
+      background: var(--hero-grad);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animations */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+      50% { transform: scale(1.08, 1.15) rotate(1.5deg); opacity: 1; }
+    }
+    .diya-flame { transform-origin: 50% 85%; animation: flicker 1.8s ease-in-out infinite; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.55; }
+      100% { transform: translateY(-70px) scale(1.8); opacity: 0; }
+    }
+    .smoke-puff { animation: floatUp 3.5s ease-out infinite; }
+
+    @keyframes petalFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(360px) rotate(360deg); opacity: 0; }
+    }
+    .petal {
+      position: absolute;
+      top: -10px;
+      pointer-events: none;
+      animation: petalFall 3s linear forwards;
+    }
+
+    @keyframes breathPulse {
+      0%, 100% { transform: scale(0.82); opacity: 0.75; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    .breathing-circle {
+      transition: transform 0.9s ease-in-out, box-shadow 0.9s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-section { animation: fadeIn 0.28s ease-out; }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+    /* Scrollbar hide helper */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-[90] hidden px-5 py-3 rounded-2xl shadow-xl font-medium text-sm transition-all" style="background: var(--accent); color: var(--accent-text);"></div>
+
+  <!-- Authentication Gate -->
+  <div id="auth-overlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto" style="background: var(--hero-grad);">
+    <div class="card-base w-full max-w-md p-6 sm:p-8 space-y-5">
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl font-bold" style="background: var(--accent); color: var(--accent-text);">ॐ</div>
+        <h1 class="font-temple text-3xl mt-3" style="color: var(--accent-dark);">SANATAN</h1>
+        <p class="text-sm mt-1" style="color: var(--text-muted);">Sign in to access your personal digital mandir.</p>
+      </div>
+
+      <div class="grid grid-cols-2 p-1 rounded-xl border" style="background: var(--bg-soft); border-color: var(--border);">
+        <button id="auth-login-tab" onclick="setAuthMode('login')" class="px-3 py-2 rounded-lg text-sm font-semibold btn-primary">Sign In</button>
+        <button id="auth-register-tab" onclick="setAuthMode('register')" class="px-3 py-2 rounded-lg text-sm font-semibold">Create Account</button>
+      </div>
+
+      <form onsubmit="submitAuth(event)" class="space-y-3">
+        <div id="auth-name-field" class="hidden">
+          <label for="auth-name" class="block text-xs font-semibold mb-1">Name</label>
+          <input id="auth-name" type="text" maxlength="120" autocomplete="name" class="w-full px-3 py-3 rounded-xl border" style="background: var(--bg-soft); border-color: var(--border);" />
+        </div>
+        <div>
+          <label for="auth-email" class="block text-xs font-semibold mb-1">Email</label>
+          <input id="auth-email" type="email" maxlength="320" required autocomplete="email" class="w-full px-3 py-3 rounded-xl border" style="background: var(--bg-soft); border-color: var(--border);" />
+        </div>
+        <div>
+          <label for="auth-password" class="block text-xs font-semibold mb-1">Password</label>
+          <input id="auth-password" type="password" minlength="8" required autocomplete="current-password" class="w-full px-3 py-3 rounded-xl border" style="background: var(--bg-soft); border-color: var(--border);" />
+        </div>
+        <button id="auth-submit" type="submit" class="btn-primary w-full px-4 py-3 font-semibold">Sign In</button>
+      </form>
+
+      <div class="flex items-center gap-3 text-xs opacity-70">
+        <div class="h-px flex-1" style="background: var(--border);"></div>
+        <span>or continue with</span>
+        <div class="h-px flex-1" style="background: var(--border);"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button id="google-auth-btn" onclick="startExternalAuth('google')" class="btn-outline px-3 py-3 font-semibold text-sm">G Google</button>
+        <button id="apple-auth-btn" onclick="startExternalAuth('apple')" class="btn-outline px-3 py-3 font-semibold text-sm"> Apple</button>
+      </div>
+
+      <p id="auth-status" class="text-sm text-center min-h-5" style="color: var(--text-muted);" role="status"></p>
+    </div>
+  </div>
+
+  <!-- Completion Blessing / Generic Modal -->
+  <div id="modal-overlay" class="fixed inset-0 z-[85] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-content" class="card-base w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 relative"></div>
+  </div>
+
+  <!-- TV / Large-Screen Mandir Mode -->
+  <div id="tv-mode-overlay" class="fixed inset-0 z-[95] hidden flex flex-col items-center justify-between p-6 md:p-12 text-white" style="background: radial-gradient(circle at center, #3B1D0E 0%, #160A04 70%, #090402 100%);">
+    <div class="w-full flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">ॐ</span>
+        <div>
+          <h2 class="font-temple text-2xl md:text-3xl text-amber-300">SANATAN MANDIR</h2>
+          <p id="tv-deity-subtitle" class="text-sm text-amber-100/80">Shri Ram & Sita</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div id="tv-clock" class="text-2xl md:text-4xl font-mono text-amber-200 font-semibold">00:00</div>
+        <button onclick="toggleTVMode(false)" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-sm font-semibold border border-amber-300/30">Exit TV Mode</button>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center text-center my-auto">
+      <p id="tv-deity-sanskrit" class="font-temple text-4xl md:text-6xl text-amber-300 mb-6 tracking-wide">॥ श्री राम जय राम जय जय राम ॥</p>
+      <div class="relative w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-amber-500/20 blur-3xl"></div>
+        <!-- Glowing SVG Diya -->
+        <svg viewBox="0 0 200 200" class="w-48 h-48 md:w-60 md:h-60 relative z-10">
+          <ellipse cx="100" cy="145" rx="68" ry="20" fill="#92400E" />
+          <path d="M35 140 Q100 185 165 140 Q145 128 100 128 Q55 128 35 140Z" fill="#D97706" />
+          <ellipse cx="100" cy="138" rx="52" ry="12" fill="#78350F" />
+          <ellipse cx="100" cy="137" rx="46" ry="9" fill="#F59E0B" opacity="0.6" />
+          <g class="diya-flame">
+            <path d="M100 45 C128 85 128 118 100 135 C72 118 72 85 100 45Z" fill="#F59E0B" />
+            <path d="M100 68 C116 95 116 116 100 130 C84 116 84 95 100 68Z" fill="#FEF08A" />
+          </g>
+        </svg>
+      </div>
+      <p id="tv-chant-status" class="text-amber-100/90 text-lg mt-2">Peace in Every Breath. Devotion in Every Heart.</p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <button onclick="audioEngine.playBell()" class="px-8 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-xl shadow-lg">🔔 Ring Ghanti</button>
+      <button onclick="audioEngine.playShankh()" class="px-7 py-4 rounded-2xl bg-amber-700/80 hover:bg-amber-600 text-white font-bold text-lg border border-amber-300/40">🐚 Blow Shankh</button>
+      <button onclick="toggleOmDrone()" class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-amber-200 font-semibold text-lg border border-amber-300/30">ॐ Om Ambience</button>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent); border-color: var(--border);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl font-bold shadow-sm" style="background: var(--accent); color: var(--accent-text);">ॐ</div>
+        <div class="leading-tight">
+          <div class="font-temple text-lg sm:text-xl tracking-wide" style="color: var(--accent-dark);">SANATAN</div>
+          <div class="text-[11px] hidden sm:block" style="color: var(--text-muted);" data-i18n="tagline">Your Digital Mandir</div>
+        </div>
+      </button>
+
+      <!-- Desktop Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+        <!-- Universal Search -->
+        <button onclick="openSearchModal()" class="btn-outline px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5 shrink-0" title="Search">
+          <span>🔍</span><span class="hidden md:inline" data-i18n="search">Search</span>
+        </button>
+
+        <!-- Voice Assistant -->
+        <button id="voice-btn" onclick="startVoiceAssistant()" class="btn-outline px-2.5 py-1.5 text-xs sm:text-sm flex items-center gap-1 shrink-0" title="Voice Assistant">
+          <span>🎙️</span><span class="hidden lg:inline">Voice</span>
+        </button>
+
+        <!-- Theme Switcher -->
+        <select id="theme-select" onchange="setTheme(this.value)" class="btn-outline px-2 py-1.5 text-xs sm:text-sm shrink-0" aria-label="Theme">
+          <option value="earth">🪔 Earth</option>
+          <option value="ocean">🌊 Ocean</option>
+          <option value="bhagwa">🚩 Bhagwa</option>
+        </select>
+
+        <!-- Language Switcher -->
+        <select id="lang-select" onchange="setLanguage(this.value)" class="btn-outline px-2 py-1.5 text-xs sm:text-sm shrink-0" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ne">नेपाली</option>
+        </select>
+
+        <!-- Senior Mode Toggle -->
+        <button id="senior-toggle-btn" onclick="toggleSeniorMode()" class="btn-outline px-2.5 py-1.5 text-xs sm:text-sm font-semibold shrink-0" title="Senior Citizen Accessibility Mode">
+          👴 <span class="hidden sm:inline">Senior</span>
+        </button>
+
+        <!-- TV Mode -->
+        <button onclick="toggleTVMode(true)" class="btn-outline px-2.5 py-1.5 text-xs sm:text-sm shrink-0 hidden md:flex items-center gap-1" title="TV / Large-Screen Mandir Mode">
+          <span>📺</span><span>TV</span>
+        </button>
+
+        <span id="auth-user-label" class="btn-outline px-2.5 py-1.5 text-xs shrink-0 hidden"></span>
+        <button id="auth-logout-btn" onclick="logoutAuth()" class="btn-outline px-2.5 py-1.5 text-xs sm:text-sm shrink-0 hidden">Logout</button>
+      </div>
+    </div>
+
+    <!-- Desktop Secondary Navigation Bar -->
+    <nav class="hidden md:block border-t" style="border-color: var(--border); background: var(--bg-soft);">
+      <div class="max-w-7xl mx-auto px-6 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5">
+        <button data-nav="home" onclick="navigate('home')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0">🏠 <span data-i18n="navHome">Home</span></button>
+        <button data-nav="meditation" onclick="navigate('meditation')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0">🧘 <span data-i18n="navMeditation">Meditation</span></button>
+        <button data-nav="bhajans" onclick="navigate('bhajans')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0">🎵 <span data-i18n="navBhajans">Bhajans</span></button>
+        <button data-nav="jaap" onclick="navigate('jaap')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0">📿 <span data-i18n="navJaap">Naam Jaap</span></button>
+        <button data-nav="mandir" onclick="navigate('mandir')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0">🪔 <span data-i18n="navMandir">Mandir</span></button>
+        <button data-nav="panchang" onclick="navigate('panchang')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0">📅 <span data-i18n="navPanchang">Panchang</span></button>
+        <button data-nav="dailypath" onclick="navigate('dailypath')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0">🌅 <span data-i18n="navDailyPath">Daily Path</span></button>
+        <button data-nav="profile" onclick="navigate('profile')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 shrink-0 ml-auto">👤 <span data-i18n="navProfile">Profile</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Accessibility Sub-bar (shown when Senior Mode is active) -->
+  <div id="senior-bar" class="hidden border-b px-4 py-2 text-sm" style="background: var(--bg-accent-soft); border-color: var(--border);">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-semibold">
+        <span>✨ Senior Mode Active</span>
+        <span class="text-xs opacity-75">• Large buttons & clear reading</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium">Font:</span>
+        <button onclick="setFontSize('normal')" class="px-2.5 py-1 rounded-lg border text-xs bg-white/80 text-black">A</button>
+        <button onclick="setFontSize('large')" class="px-2.5 py-1 rounded-lg border text-sm bg-white/80 text-black">A+</button>
+        <button onclick="setFontSize('xlarge')" class="px-2.5 py-1 rounded-lg border text-base bg-white/80 text-black">A++</button>
+        <button onclick="setFontSize('max')" class="px-2.5 py-1 rounded-lg border text-lg bg-white/80 text-black">MAX</button>
+        <button onclick="toggleHighContrast()" class="px-3 py-1 rounded-lg border text-xs font-semibold bg-black text-amber-300">High Contrast</button>
+        <button onclick="toggleReducedMotion()" class="px-3 py-1 rounded-lg border text-xs font-semibold bg-white/80 text-black">Reduce Motion</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 pb-36 md:pb-28">
+    <!-- Dynamic views render here -->
+  </main>
+
+  <!-- PERSISTENT BOTTOM MINI-PLAYER -->
+  <div id="mini-player" class="hidden fixed bottom-16 md:bottom-0 left-0 right-0 z-50 border-t px-4 py-2.5 shadow-2xl" style="background-color: var(--bg-surface); border-color: var(--border);">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0" style="background: var(--bg-accent-soft);">🎵</div>
+        <div class="min-w-0">
+          <div id="mp-title" class="font-semibold text-sm truncate">Hanuman Chalisa</div>
+          <div id="mp-subtitle" class="text-xs truncate" style="color: var(--text-muted);">Synthesized Tanpura / Device TTS</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="prevTrack()" class="p-2 rounded-lg hover:opacity-75 text-lg" title="Previous">⏮</button>
+        <button id="mp-play-btn" onclick="togglePlayCurrent()" class="w-10 h-10 rounded-full flex items-center justify-center font-bold shadow" style="background: var(--accent); color: var(--accent-text);">▶</button>
+        <button onclick="nextTrack()" class="p-2 rounded-lg hover:opacity-75 text-lg" title="Next">⏭</button>
+        <button onclick="closeMiniPlayer()" class="p-2 rounded-lg hover:opacity-75 text-sm opacity-70" title="Close">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t h-16 flex items-center justify-around px-1" style="background-color: var(--bg-surface); border-color: var(--border);">
+    <button data-mnav="home" onclick="navigate('home')" class="mnav-btn flex flex-col items-center justify-center flex-1 h-full text-xs gap-0.5"><span class="text-xl">🏠</span><span data-i18n="navHome">Home</span></button>
+    <button data-mnav="bhajans" onclick="navigate('bhajans')" class="mnav-btn flex flex-col items-center justify-center flex-1 h-full text-xs gap-0.5"><span class="text-xl">🎵</span><span data-i18n="navBhajans">Bhajans</span></button>
+    <button data-mnav="jaap" onclick="navigate('jaap')" class="mnav-btn flex flex-col items-center justify-center flex-1 h-full text-xs gap-0.5"><span class="text-xl">📿</span><span data-i18n="navJaap">Jaap</span></button>
+    <button data-mnav="mandir" onclick="navigate('mandir')" class="mnav-btn flex flex-col items-center justify-center flex-1 h-full text-xs gap-0.5"><span class="text-xl">🪔</span><span data-i18n="navMandir">Mandir</span></button>
+    <button onclick="openMoreMenu()" class="mnav-btn flex flex-col items-center justify-center flex-1 h-full text-xs gap-0.5"><span class="text-xl">☰</span><span>More</span></button>
+  </nav>
+
+  <script>
+    /* =====================================================================
+       1. I18N TRANSLATIONS (English, Hindi, Nepali)
+       ===================================================================== */
+    const I18N = {
+      en: {
+        tagline: "Your Digital Mandir",
+        greeting: "जय श्री राम 🙏",
+        greetingSub: "May your day begin with peace, devotion and gratitude.",
+        search: "Search",
+        navHome: "Home", navMeditation: "Meditation", navBhajans: "Bhajans",
+        navJaap: "Naam Jaap", navMandir: "Mandir", navPanchang: "Panchang",
+        navDailyPath: "Daily Path", navProfile: "Profile",
+        dailyGita: "Today's Gita Shloka",
+        streakTitle: "Devotional Streak & Progress",
+        quickAccess: "Quick Access",
+        meditationTitle: "Meditation & Breathing",
+        meditationSub: "Choose a peaceful rhythm, follow the circle, and let the timer record your completed session.",
+        startSession: "Start Session",
+        stopSession: "Stop",
+        mandirTitle: "Digital Mandir & Aarti",
+        mandirSub: "Ring the ghanti, blow the shankh, offer flowers & perform Aarti.",
+        bhajansTitle: "Bhajan Sagar & Sleep Sounds",
+        bhajansSub: "Synthesized tanpura/Om tones & optional device voice synthesis.",
+        panchangTitle: "Hindu Panchang & Festivals",
+        dailyPathTitle: "Daily Nitya Path",
+        profileTitle: "Personal Profile & Private Journal",
+        saveEntry: "Save Entry",
+        resetDefaults: "Reset Defaults",
+        fullScreenMandir: "Full Screen Mandir",
+        tvMode: "TV Mode",
+        tapCount: "Tap Count (+1)",
+        autoChant: "Auto Chant",
+        dailyTotal: "Daily Total",
+        malasDone: "Malas Done",
+        lifetimeTotal: "Lifetime Total",
+        startTimer: "Start Timer"
+      },
+      hi: {
+        tagline: "आपका डिजिटल मंदिर",
+        greeting: "जय श्री राम 🙏",
+        greetingSub: "आपका दिन शांति, भक्ति और कृतज्ञता के साथ शुरू हो।",
+        search: "खोजें",
+        navHome: "होम", navMeditation: "ध्यान", navBhajans: "भजन",
+        navJaap: "नाम जप", navMandir: "मंदिर", navPanchang: "पंचांग",
+        navDailyPath: "नित्य पाठ", navProfile: "प्रोफ़ाइल",
+        dailyGita: "आज का गीता श्लोक",
+        streakTitle: "दैनिक भक्ति प्रगति और स्ट्रीक",
+        quickAccess: "त्वरित सेवाएँ",
+        meditationTitle: " ध्यान और श्वास",
+        meditationSub: "शांत लय चुनें, वृत्त का अनुसरण करें और पूरा सत्र दर्ज होने दें।",
+        startSession: "सत्र शुरू करें",
+        stopSession: "रोकें",
+        mandirTitle: "डिजिटल मंदिर और आरती",
+        mandirSub: "घंटी बजाएँ, शंख फूँकें, फूल चढ़ाएँ और आरती करें।",
+        bhajansTitle: "भजन सागर और स्लीप साउंड्स",
+        bhajansSub: "सिंथेसाइज़्ड तानपुरा/ॐ स्वर और डिवाइस आवाज़।",
+        panchangTitle: "हिंदू पंचांग और त्योहार",
+        dailyPathTitle: "नित्य दैनिक पाठ",
+        profileTitle: "व्यक्तिगत प्रोफ़ाइल और निजी जर्नल",
+        saveEntry: "प्रविष्टि सहेजें",
+        resetDefaults: "डिफ़ॉल्ट रीसेट करें",
+        fullScreenMandir: "पूर्ण स्क्रीन मंदिर",
+        tvMode: "टीवी मोड",
+        tapCount: "गिनती (+1)",
+        autoChant: "स्वचालित जप",
+        dailyTotal: "आज की कुल संख्या",
+        malasDone: "पूरी मालाएँ",
+        lifetimeTotal: "कुल जीवन संख्या",
+        startTimer: "टाइमर शुरू करें"
+      },
+      ne: {
+        tagline: "तपाईंको डिजिटल मन्दिर",
+        greeting: "जय श्री राम 🙏",
+        greetingSub: "तपाईंको दिन शान्ति, भक्ति र कृतज्ञताका साथ सुरु होस्।",
+        search: "खोज्नुहोस्",
+        navHome: "गृह", navMeditation: "ध्यान", navBhajans: "भजन",
+        navJaap: "नाम जप", navMandir: "मन्दिर", navPanchang: "पञ्चाङ्ग",
+        navDailyPath: "नित्य पाठ", navProfile: "प्रोफाइल",
+        dailyGita: "आजको गीता श्लोक",
+        streakTitle: "दैनिक भक्ति प्रगति",
+        quickAccess: "छिटो पहुँच",
+        meditationTitle: " ध्यान र श्वास",
+        meditationSub: "शान्त ताल छनोट गर्नुहोस्, वृत्त पछ्याउनुहोस् र पूरा सत्र दर्ज हुन दिनुहोस्।",
+        startSession: "सत्र सुरु गर्नुहोस्",
+        stopSession: "रोक्नुहोस्",
+        mandirTitle: "डिजिटल मन्दिर र आरती",
+        mandirSub: "घण्टी बजाउनुहोस्, शंख फूँक्नुहोस्, फूल अर्पण गर्नुहोस् र आरती गर्नुहोस्।",
+        bhajansTitle: "भजन सागर र स्लीप साउन्ड",
+        bhajansSub: "सिंथेसाइज़्ड तानपुरा/ॐ स्वर र उपकरण आवाज।",
+        panchangTitle: "हिन्दू पञ्चाङ्ग र पर्व",
+        dailyPathTitle: "दैनिक नित्य पाठ",
+        profileTitle: "व्यक्तिगत प्रोफाइल र निजी जर्नल",
+        saveEntry: "प्रविष्टि सुरक्षित गर्नुहोस्",
+        resetDefaults: "डिफल्ट पुनर्स्थापना",
+        fullScreenMandir: "पूर्ण स्क्रिन मन्दिर",
+        tvMode: "टीवी मोड",
+        tapCount: "गिनती (+1)",
+        autoChant: "स्वचालित जप",
+        dailyTotal: "आजको कुल",
+        malasDone: "पूरा माला",
+        lifetimeTotal: "जन्मदेखि कुल",
+        startTimer: "टाइमर सुरु गर्नुहोस्"
+      }
+    };
+
+    /* =====================================================================
+       3. STATE & STORAGE (Single Personal Profile + Persistence)
+       ===================================================================== */
+    const DEFAULT_MORNING_PATH = [
+      { text: "Morning gratitude", done: true },
+      { text: "Breathing meditation (5 min)", done: false },
+      { text: "Om chanting", done: false },
+      { text: "Sita Ram Naam Jaap", done: false },
+      { text: "Bhagavad Gita verse", done: false },
+      { text: "Morning Aarti", done: false }
+    ];
+    const DEFAULT_EVENING_PATH = [
+      { text: "Evening prayer", done: false },
+      { text: "Hanuman Chalisa path", done: false },
+      { text: "Evening Bhajan", done: false },
+      { text: "Gratitude reflection", done: false }
+    ];
+
+    const DEFAULT_PROFILE_DATA = {
+      jaapToday: 0,
+      jaapLifetime: 0,
+      malasCompleted: 0,
+      jaapStats: {
+        sitaram: { today: 0, lifetime: 0, malas: 0, target: 108 },
+        omnamah: { today: 0, lifetime: 0, malas: 0, target: 108 }
+      },
+      meditationMins: 0,
+      aartiCount: 0,
+      gitaRead: 1,
+      streak: 3,
+      lastActiveDate: new Date().toDateString(),
+      favorites: [],
+      bookmarks: [],
+      dailyPathMorning: DEFAULT_MORNING_PATH.map(x => ({ ...x })),
+      dailyPathEvening: DEFAULT_EVENING_PATH.map(x => ({ ...x })),
+      journal: []
+    };
+
+    function readStoredProfile() {
+      try {
+        const value = localStorage.getItem("sanatan_single_profile");
+        return value ? JSON.parse(value) : null;
+      } catch {
+        localStorage.removeItem("sanatan_single_profile");
+        return null;
+      }
+    }
+
+    const storedSingleProfile = readStoredProfile();
+    const STATE = {
+      theme: localStorage.getItem("sanatan_theme") || "earth",
+      lang: localStorage.getItem("sanatan_lang") || "en",
+      fontSize: localStorage.getItem("sanatan_font") || "normal",
+      seniorMode: localStorage.getItem("sanatan_senior") === "true",
+      highContrast: localStorage.getItem("sanatan_contrast") === "true",
+      reducedMotion: localStorage.getItem("sanatan_motion") === "true",
+      location: localStorage.getItem("sanatan_loc") || "janakpur",
+      currentView: "home",
+      profile: storedSingleProfile || { ...DEFAULT_PROFILE_DATA },
+      activeJaapMantra: localStorage.getItem("sanatan_active_jaap") || "sitaram",
+      jaapAutoTimer: null,
+      jaapSpeed: 1,
+      selectedDeity: "ram",
+      mandirFullscreen: false,
+      currentTrackIdx: 0,
+      isPlaying: false,
+      repeatMode: false,
+      omActive: false,
+      sleepTimerRemaining: 0,
+      sleepTimerInterval: null,
+      gitaIdx: 0,
+      medTimer: null,
+      medRemaining: 300,
+      medPhaseTimer: null
+    };
+
+    function ensureProfileShape() {
+      const p = STATE.profile;
+      p.jaapStats = p.jaapStats || {};
+      p.jaapStats.sitaram = {
+        today: Number(p.jaapStats.sitaram?.today ?? p.jaapToday ?? 0),
+        lifetime: Number(p.jaapStats.sitaram?.lifetime ?? p.jaapLifetime ?? 0),
+        malas: Number(p.jaapStats.sitaram?.malas ?? p.malasCompleted ?? 0),
+        target: Math.min(1008, Math.max(11, Number(p.jaapStats.sitaram?.target) || 108))
+      };
+      p.jaapStats.omnamah = {
+        today: Number(p.jaapStats.omnamah?.today ?? 0),
+        lifetime: Number(p.jaapStats.omnamah?.lifetime ?? 0),
+        malas: Number(p.jaapStats.omnamah?.malas ?? 0),
+        target: Math.min(1008, Math.max(11, Number(p.jaapStats.omnamah?.target) || 108))
+      };
+      p.journal = Array.isArray(p.journal) ? p.journal : [];
+      if (!Array.isArray(p.dailyPathMorning) || (p.dailyPathMorning.length && typeof p.dailyPathMorning[0] === "boolean")) {
+        p.dailyPathMorning = DEFAULT_MORNING_PATH.map((x, i) => ({
+          text: x.text,
+          done: Array.isArray(p.dailyPathMorning) ? Boolean(p.dailyPathMorning[i]) : x.done
+        }));
+      }
+      if (!Array.isArray(p.dailyPathEvening) || (p.dailyPathEvening.length && typeof p.dailyPathEvening[0] === "boolean")) {
+        p.dailyPathEvening = DEFAULT_EVENING_PATH.map((x, i) => ({
+          text: x.text,
+          done: Array.isArray(p.dailyPathEvening) ? Boolean(p.dailyPathEvening[i]) : x.done
+        }));
+      }
+      return p;
+    }
+
+    function getProfile() {
+      return ensureProfileShape();
+    }
+
+    function saveState() {
+      localStorage.setItem("sanatan_theme", STATE.theme);
+      localStorage.setItem("sanatan_lang", STATE.lang);
+      localStorage.setItem("sanatan_font", STATE.fontSize);
+      localStorage.setItem("sanatan_senior", STATE.seniorMode);
+      localStorage.setItem("sanatan_contrast", STATE.highContrast);
+      localStorage.setItem("sanatan_motion", STATE.reducedMotion);
+      localStorage.setItem("sanatan_loc", STATE.location);
+      localStorage.setItem("sanatan_active_jaap", STATE.activeJaapMantra);
+      localStorage.setItem("sanatan_single_profile", JSON.stringify(STATE.profile));
+    }
+
+    const DEITIES = [
+      { id: "ram", name: "Shri Ram & Sita", mantra: "॥ श्री राम जय राम जय जय राम ॥", color: "#D97706", emoji: "🏹" },
+      { id: "krishna", name: "Radha Krishna", mantra: "॥ ॐ श्री कृष्णाय नमः ॥", color: "#0284C7", emoji: "🪈" },
+      { id: "shiva", name: "Lord Shiva", mantra: "॥ ॐ नमः शिवाय ॥", color: "#4F46E5", emoji: "🔱" },
+      { id: "hanuman", name: "Shri Hanuman", mantra: "॥ ॐ हनुमते नमः ॥", color: "#EA580C", emoji: "🪔" },
+      { id: "ganesha", name: "Shri Ganesha", mantra: "॥ ॐ गं गणपतये नमः ॥", color: "#DC2626", emoji: "🐘" },
+      { id: "durga", name: "Maa Durga", mantra: "॥ ॐ दुं दुर्गायै नमः ॥", color: "#B91C1C", emoji: "🌺" },
+      { id: "vishnu", name: "Lord Vishnu", mantra: "॥ ॐ नमो भगवते वासुदेवाय ॥", color: "#2563EB", emoji: "🐚" },
+      { id: "lakshmi", name: "Maa Lakshmi", mantra: "॥ ॐ श्रीं महालक्ष्म्यै नमः ॥", color: "#D97706", emoji: "🪷" },
+      { id: "saraswati", name: "Maa Saraswati", mantra: "॥ ॐ ऐं सरस्वत्यै नमः ॥", color: "#0D9488", emoji: "🪕" }
+    ];
+
+    const BHAJAN_LIBRARY = [
+      { id: "b1", title: "Hanuman Chalisa", cat: "Hanuman", deity: "Hanuman", duration: "09:40", droneFreq: 146.83, text: "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि। बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥" },
+      { id: "b2", title: "Shri Ram Stuti", cat: "Ram", deity: "Shri Ram", duration: "04:15", droneFreq: 136.1, text: "श्री रामचन्द्र कृपालु भजु मन, हरण भवभय दारुणम्।" },
+      { id: "b3", title: "Gayatri Mantra (108 Chants)", cat: "Mantra", deity: "Savitr", duration: "08:30", droneFreq: 136.1, text: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्॥" },
+      { id: "b4", title: "Mahamrityunjaya Mantra", cat: "Shiv", deity: "Lord Shiva", duration: "06:50", droneFreq: 130.81, text: "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥" },
+      { id: "b5", title: "Achyutam Keshavam", cat: "Krishna", deity: "Krishna", duration: "05:20", droneFreq: 164.81, text: "अच्युतं केशवं कृष्ण दामोदरं, राम नारायणं जानकी वल्लभम्।" },
+      { id: "b6", title: "Hare Krishna Mahamantra", cat: "Krishna", deity: "Radha Krishna", duration: "10:00", droneFreq: 146.83, text: "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे। हरे राम हरे राम राम राम हरे हरे॥" },
+      { id: "b7", title: "Shiv Tandav Stotram", cat: "Shiv", deity: "Lord Shiva", duration: "07:10", droneFreq: 123.47, text: "जटाटवीगलज्जलप्रवाहपावितस्थले गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम्॥" },
+      { id: "b8", title: "Om Jai Jagdish Hare", cat: "Aarti", deity: "Vishnu", duration: "05:45", droneFreq: 155.56, text: "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे। भक्त जनों के संकट, क्षण में दूर करे॥" },
+      { id: "b9", title: "Ram Raksha Stotra (Opening)", cat: "Ram", deity: "Shri Ram", duration: "06:00", droneFreq: 136.1, text: "चरितं रघुनाथस्य शतकोटिप्रविस्तरम्। एकैकमक्षरं पुंसां महापातकनाशनम्॥" },
+      { id: "b10", title: "Ya Devi Sarvabhuteshu", cat: "Mata Rani", deity: "Maa Durga", duration: "04:40", droneFreq: 138.59, text: "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥" }
+    ];
+
+    const LOCATIONS = {
+      janakpur: { name: "Janakpur", sunrise: "06:12", sunset: "17:48", rahu: "10:30 – 12:00", note: "Panchang times are a practical local estimate. Confirm exact tithi and muhurta with your local priest." },
+      kathmandu: { name: "Kathmandu", sunrise: "06:24", sunset: "17:42", rahu: "10:42 – 12:12", note: "Panchang times are a practical local estimate. Confirm exact tithi and muhurta with your local priest." },
+      ayodhya: { name: "Ayodhya", sunrise: "06:31", sunset: "17:28", rahu: "10:45 – 12:15", note: "Panchang times are a practical local estimate. Confirm exact tithi and muhurta with your local priest." },
+      varanasi: { name: "Varanasi", sunrise: "06:26", sunset: "17:34", rahu: "10:40 – 12:10", note: "Panchang times are a practical local estimate. Confirm exact tithi and muhurta with your local priest." },
+      mumbai: { name: "Mumbai", sunrise: "06:51", sunset: "18:13", rahu: "11:02 – 12:32", note: "Panchang times are a practical local estimate. Confirm exact tithi and muhurta with your local priest." },
+      delhi: { name: "Delhi", sunrise: "06:37", sunset: "17:36", rahu: "10:48 – 12:18", note: "Panchang times are a practical local estimate. Confirm exact tithi and muhurta with your local priest." }
+    };
+
+    const GITA_VERSES = [
+      {
+        ch: 2, v: 47,
+        sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+        translit: "Karmanye vadhikaraste ma phaleshu kadachana...",
+        en: "You have the right to perform your duty, but never to the fruits of your actions.",
+        hi: "तुम्हारा अधिकार कर्म करने में है, फल में नहीं।",
+        ne: "तपाईंको अधिकार कर्म गर्नमा हो, फलमा होइन।",
+        lesson: "Act with sincere effort and release anxiety about the outcome."
+      },
+      {
+        ch: 6, v: 5,
+        sanskrit: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥",
+        translit: "Uddhared atmanatmanam naatmanam avasadayet...",
+        en: "Lift yourself by your own self; do not lower yourself. Your own self is your friend and your own self can be your enemy.",
+        hi: "अपने आप को स्वयं उठाओ, स्वयं को नीचे न गिराओ।",
+        ne: "आफैलाई उठाऊ, आफूलाई तल नपार।",
+        lesson: "Use discipline and self-compassion to become your own steady support."
+      },
+      {
+        ch: 12, v: 13,
+        sanskrit: "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।\nनिर्ममो निरहङ्कारः समदुःखसुखः क्षमी॥",
+        translit: "Adveshta sarvabhutanam maitrah karuna eva cha...",
+        en: "A devotee is kind to all beings, compassionate, free from possessiveness and ego, and steady in joy and sorrow.",
+        hi: "सच्चा भक्त सब प्राणियों के प्रति करुणा और मैत्री रखता है।",
+        ne: "सच्चा भक्त सबै जीवप्रति करुणा र मैत्री राख्छ।",
+        lesson: "Practice gentleness, patience, and equality in everyday relationships."
+      }
+    ];
+
+    const HANUMAN_CHALISA = [
+      "दोहा: श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि। बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥",
+      "बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार। बल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार॥",
+      "१. जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥",
+      "२. राम दूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥",
+      "३. महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥",
+      "४. कंचन बरन बिराज सुबेसा। कानन कुंडल कुंचित केसा॥",
+      "५. हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥",
+      "६. संकर सुवन केसरीनंदन। तेज प्रताप महा जग बंदन॥",
+      "७. बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥",
+      "८. प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥",
+      "९. सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥",
+      "१०. भीम रूप धरि असुर संहारे। रामचंद्र के काज संवारे॥",
+      "११. लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥",
+      "१२. रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥",
+      "१३. सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥",
+      "१४. सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥",
+      "१५. जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥",
+      "१६. तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥",
+      "१७. तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥",
+      "१८. जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥",
+      "१९. प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥",
+      "२०. दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥",
+      "२१. राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥",
+      "२२. सब सुख लहै तुम्हारी सरना। तुम रच्छक काहू को डर ना॥",
+      "२३. आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥",
+      "२४. भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥",
+      "२५. नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥",
+      "२६. संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
+      "२७. सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥",
+      "२८. और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥",
+      "२९. चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥",
+      "३०. साधु-संत के तुम रखवारे। असुर निकंदन राम दुलारे॥",
+      "३१. अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥",
+      "३२. राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥",
+      "३३. तुम्हरे भजन राम को पावै। जनम-जनम के दुख बिसरावै॥",
+      "३४. अंतकाल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥",
+      "३५. और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥",
+      "३६. संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥",
+      "३७. जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥",
+      "३८. जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥",
+      "३९. जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥",
+      "४०. तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय मँह डेरा॥",
+      "दोहा: पवनतनय संकट हरन, मंगल मूरति रूप। राम लखन सीता सहित, हृदय बसहु सुर भूप॥"
+    ];
+
+    const RAMAYANA_KANDAS = [
+      { n: "1", title: "Bala Kanda", sanskrit: "बाल काण्ड", desc: "Birth and childhood of Shri Ram, training with Sage Vishwamitra, breaking Shiva's bow in Janakpur, and sacred Vivah with Mata Sita." },
+      { n: "2", title: "Ayodhya Kanda", sanskrit: "अयोध्या काण्ड", desc: "Preparations for coronation, Queen Kaikeyi's boons, Shri Ram's calm acceptance of 14-year exile, and Bharat's supreme brotherly devotion." },
+      { n: "3", title: "Aranya Kanda", sanskrit: "अरण्य काण्ड", desc: "Forest life in Panchavati, devotion of Shabari, golden deer illusion, abduction of Sita by Ravana, and Jatayu's heroic sacrifice." },
+      { n: "4", title: "Kishkindha Kanda", sanskrit: "किष्किन्धा काण्ड", desc: "Meeting Hanuman and Sugriva, friendship formed before sacred fire, and the vanara army searching in all directions for Sita." },
+      { n: "5", title: "Sundara Kanda", sanskrit: "सुन्दर काण्ड", desc: "Hanuman's leap across the ocean, finding Mata Sita in Ashoka Vatika, delivering Ram's ring, and inspiring courage with unwavering faith." },
+      { n: "6", title: "Yuddha Kanda", sanskrit: "युद्ध काण्ड", desc: "Building Ram Setu, Vibhishana's surrender, overcoming Ravana, dharma's victory, and joyous return to Ayodhya celebrated as Diwali." },
+      { n: "7", title: "Uttara Kanda", sanskrit: "उत्तर काण्ड", desc: "Ram Rajya—the golden era of justice, compassion, and righteousness. Teachings of ideal leadership and family values." }
+    ];
+
+    const MAHABHARATA_LESSONS = [
+      { title: "Dharma Over Comfort (Yudhishthira)", desc: "Standing by truth and righteousness even when the path is difficult brings lasting peace." },
+      { title: "Clarity in Crisis (Arjuna & Krishna)", desc: "When overwhelmed by duty, pause, seek wise counsel, and act without selfish attachment." },
+      { title: "Power of Humility (Vidura)", desc: "Gentle, honest advice given with care is more valuable than royal praise." },
+      { title: "Generosity with Wisdom (Karna)", desc: "Giving is noble, and aligning kindness with righteous company makes life complete." },
+      { title: "Resilience in Adversity (Draupadi)", desc: "Grace, courage, and unshakable faith in the Divine carry us through the darkest storms." }
+    ];
+
+    const CHAKRAS = [
+      { name: "Muladhara (Root)", sanskrit: "मूलाधार", color: "#DC2626", focus: "Grounding, stability & safety" },
+      { name: "Svadhisthana (Sacral)", sanskrit: "स्वाधिष्ठान", color: "#EA580C", focus: "Creativity, grace & emotional flow" },
+      { name: "Manipura (Solar Plexus)", sanskrit: "मणिपुर", color: "#EAB308", focus: "Confidence, willpower & inner fire" },
+      { name: "Anahata (Heart)", sanskrit: "अनाहत", color: "#16A34A", focus: "Compassion, forgiveness & unconditional love" },
+      { name: "Vishuddha (Throat)", sanskrit: "विशुद्ध", color: "#0284C7", focus: "Truthful speech & clear expression" },
+      { name: "Ajna (Third Eye)", sanskrit: "आज्ञा", color: "#4F46E5", focus: "Intuition, wisdom & stillness" },
+      { name: "Sahasrara (Crown)", sanskrit: "सहस्रार", color: "#9333EA", focus: "Unity, surrender & divine consciousness" }
+    ];
+
+    const FESTIVALS = [
+      { name: "Makar Sankranti / Maghe Sankranti", month: "January", sig: "Sun enters Makara Rashi; marks longer days, harvest gratitude, and sacred baths.", vidhi: "Offer sesame (til), jaggery (gur), khichdi, and perform Surya Arghya.", samagri: "Black & white sesame, jaggery, copper lota, rice, moong dal.", mantra: "ॐ सूर्याय नमः॥", region: "Celebrated across India & Nepal (Maghe Sankranti with ghee, chaku & yam)." },
+      { name: "Maha Shivaratri", month: "Feb / March", sig: "Sacred night of Lord Shiva & Maa Parvati. Best for fasting, awakening, and meditation.", vidhi: "Fasting, night vigil (jagran), abhishek of Shivling with water, milk, and belpatra.", samagri: "Belpatra, raw milk, Gangajal, honey, white flowers, dhatura.", mantra: "ॐ नमः शिवाय॥", region: "Grandly observed at Pashupatinath (Nepal) & Kashi Vishwanath (India)." },
+      { name: "Ram Navami", month: "March / April", sig: "Birth celebration of Maryada Purushottam Shri Ram.", vidhi: "Recite Ramcharitmanas or Ram Raksha Stotra, offer yellow flowers and panchamrit.", samagri: "Tulsi leaves, yellow flowers, fruits, panchamrit, diya, incense.", mantra: "श्री राम जय राम जय जय राम॥", region: "Majestic celebrations in Janakpurdham (Nepal) and Ayodhya (India)." },
+      { name: "Hanuman Jayanti", month: "April", sig: "Celebration of Shri Hanuman's birth, strength, humility, and fearless devotion.", vidhi: "Recite Hanuman Chalisa 7 or 11 times, offer sindoor and laddoo.", samagri: "Sindoor, jasmine oil, red flowers, boondi/besan laddoo.", mantra: "ॐ हनुमते नमः॥", region: "Observed in temples across India and Nepal." },
+      { name: "Guru Purnima", month: "July", sig: "Full moon day honoring spiritual teachers, parents, and sages.", vidhi: "Offer gratitude to your Guru, read scriptures, donate food or books.", samagri: "Yellow cloth, sweets, flowers, fruits.", mantra: "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः॥", region: "Widely celebrated by Hindus, Buddhists, and Jains." },
+      { name: "Krishna Janmashtami", month: "August", sig: "Birth of Bhagwan Shri Krishna at midnight.", vidhi: "Fast through the day, bathe Bal Gopal at midnight, offer butter & sugar candy.", samagri: "Makhan-mishri, tulsi, peacock feather, yellow flowers.", mantra: "ॐ नमो भगवते वासुदेवाय॥", region: "Vibrant celebrations in Mathura, Vrindavan, and Patan Krishna Mandir (Nepal)." },
+      { name: "Navratri / Dashain", month: "Sep / Oct", sig: "Nine sacred nights honoring Maa Durga and triumph of Dharma over Adharma.", vidhi: "Ghatasthapana, Durga Saptashati, daily Aarti, Jamara (in Nepal).", samagri: "Kalash, barley seeds, red chunari, hibiscus flowers, lamp.", mantra: "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता॥", region: "Celebrated as Dashain in Nepal & Navratri/Durga Puja in India." },
+      { name: "Diwali / Tihar", month: "Oct / Nov", sig: "Festival of Lights celebrating Shri Ram's return, Maa Lakshmi, and inner wisdom.", vidhi: "Light earthen diyas, draw rangoli, perform Lakshmi-Ganesh Puja.", samagri: "Clay diyas, mustard oil/ghee, lotus, sweets, coins.", mantra: "ॐ श्रीं महालक्ष्म्यै नमः॥", region: "Celebrated as 5-day Tihar in Nepal (including Laxmi Puja & Bhai Tika) and Diwali in India." },
+      { name: "Chhath Puja", month: "Oct / Nov", sig: "Deeply sacred festival dedicated to Surya Dev and Chhathi Maiya for family well-being.", vidhi: "4-day fast, Sandhya Arghya (setting sun) & Usha Arghya (rising sun) by a river/pond.", samagri: "Bamboo soop, thekua, sugarcane, seasonal fruits, earthen lamps.", mantra: "ॐ घृणि सूर्याय नमः॥", region: "Heartland festival of Mithila (Janakpur, Bihar, Jharkhand, UP)." },
+      { name: "Ekadashi / Purnima / Amavasya", month: "Monthly", sig: "Lunar tithis ideal for light fasting, extra naam jaap, charity, and inner stillness.", vidhi: "Simple sattvic food or fruit fast, Vishnu Sahasranama or Satyanarayan Katha.", samagri: "Tulsi, water, fruits, flowers.", mantra: "ॐ नमो भगवते वासुदेवाय॥", region: "Observed universally by all Hindu households." }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    /* =====================================================================
+       4. WEB AUDIO API ENGINE (Temple Bell, Shankh, Om Drone, Sleep Mixer)
+       ===================================================================== */
+    const audioEngine = {
+      ctx: null,
+      droneNodes: null,
+      mixerNodes: {},
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      },
+      playBell(volume = 0.5) {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const freqs = [523.25, 1046.5, 1567.98, 2093.0, 2793.8];
+        freqs.forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = i % 2 === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(f, now);
+          const v = volume / (i + 1.5);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(v, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (3.2 - i * 0.4));
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 3.4);
+        });
+      },
+      playSoftChime() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(659.25, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      },
+      playShankh() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(195, now);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.6);
+        osc.frequency.setValueAtTime(220, now + 2.6);
+        osc.frequency.exponentialRampToValueAtTime(205, now + 3.5);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(620, now);
+        filter.Q.setValueAtTime(6, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.32, now + 0.5);
+        gain.gain.setValueAtTime(0.28, now + 2.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.7);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 3.8);
+      },
+      startDrone(baseFreq = 136.1) {
+        this.stopDrone();
+        this.init();
+        if (!this.ctx) return;
+        const master = this.ctx.createGain();
+        master.gain.setValueAtTime(0.001, this.ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.14, this.ctx.currentTime + 1.2);
+        master.connect(this.ctx.destination);
+
+        const oscs = [baseFreq, baseFreq * 1.5, baseFreq * 2].map((f, i) => {
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = i === 0 ? "sine" : "triangle";
+          o.frequency.value = f;
+          g.gain.value = i === 0 ? 0.55 : 0.22;
+          o.connect(g);
+          g.connect(master);
+          o.start();
+          return o;
+        });
+        this.droneNodes = { master, oscs };
+      },
+      stopDrone() {
+        if (!this.droneNodes || !this.ctx) return;
+        const { master, oscs } = this.droneNodes;
+        try {
+          master.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.5);
+          setTimeout(() => { oscs.forEach(o => { try { o.stop(); } catch (e) {} }); }, 550);
+        } catch (e) {}
+        this.droneNodes = null;
+      },
+      setNoiseChannel(id, volume, type = "rain") {
+        this.init();
+        if (!this.ctx) return;
+        if (volume <= 0) {
+          if (this.mixerNodes[id]) {
+            try { this.mixerNodes[id].src.stop(); } catch (e) {}
+            delete this.mixerNodes[id];
+          }
+          return;
+        }
+        if (!this.mixerNodes[id]) {
+          const bufferSize = this.ctx.sampleRate * 2;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+          const src = this.ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+
+          const filter = this.ctx.createBiquadFilter();
+          if (type === "rain") { filter.type = "lowpass"; filter.frequency.value = 1100; }
+          else if (type === "river") { filter.type = "bandpass"; filter.frequency.value = 600; filter.Q.value = 0.7; }
+          else if (type === "wind") { filter.type = "lowpass"; filter.frequency.value = 380; }
+          else if (type === "temple") { filter.type = "bandpass"; filter.frequency.value = 440; filter.Q.value = 2; }
+          else { filter.type = "lowpass"; filter.frequency.value = 280; }
+
+          const gain = this.ctx.createGain();
+          gain.gain.value = volume * 0.25;
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          src.start();
+          this.mixerNodes[id] = { src, gain };
+        } else {
+          this.mixerNodes[id].gain.gain.value = volume * 0.25;
+        }
+      },
+      stopAllMixer() {
+        Object.keys(this.mixerNodes).forEach(k => this.setNoiseChannel(k, 0));
+      }
+    };
+
+    function speakText(text, lang = "hi-IN", rate = 0.9) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Voice synthesis is not supported on this device.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleOmDrone() {
+      STATE.omActive = !STATE.omActive;
+      if (STATE.omActive) {
+        audioEngine.startDrone(136.1);
+        showToast("ॐ Om Drone active (136.1 Hz)");
+      } else {
+        audioEngine.stopDrone();
+        showToast("Om Drone paused");
+      }
+    }
+
+    /* =====================================================================
+       5. ACCESSIBILITY, THEME, LANGUAGE & VOICE ASSISTANT
+       ===================================================================== */
+    function applyPreferences() {
+      document.documentElement.lang = STATE.lang === "hi" ? "hi" : STATE.lang === "ne" ? "ne" : "en";
+      document.documentElement.setAttribute("data-theme", STATE.theme);
+      document.documentElement.setAttribute("data-font", STATE.fontSize);
+      document.body.classList.toggle("senior-mode", STATE.seniorMode);
+      document.body.classList.toggle("high-contrast", STATE.highContrast);
+      document.body.classList.toggle("reduced-motion", STATE.reducedMotion);
+
+      document.getElementById("theme-select").value = STATE.theme;
+      document.getElementById("lang-select").value = STATE.lang;
+      document.getElementById("senior-bar").classList.toggle("hidden", !STATE.seniorMode);
+
+      const t = I18N[STATE.lang] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+    }
+
+    function setTheme(theme) { STATE.theme = theme; saveState(); applyPreferences(); }
+    function setLanguage(lang) { STATE.lang = lang; saveState(); applyPreferences(); renderView(); }
+    function setFontSize(sz) { STATE.fontSize = sz; saveState(); applyPreferences(); }
+    function toggleSeniorMode() { STATE.seniorMode = !STATE.seniorMode; if (STATE.seniorMode && STATE.fontSize === "normal") STATE.fontSize = "large"; saveState(); applyPreferences(); renderView(); }
+    function toggleHighContrast() { STATE.highContrast = !STATE.highContrast; saveState(); applyPreferences(); }
+    function toggleReducedMotion() { STATE.reducedMotion = !STATE.reducedMotion; saveState(); applyPreferences(); }
+
+    function startVoiceAssistant() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Voice commands are not supported in this browser.");
+        return;
+      }
+      const rec = new SR();
+      rec.lang = STATE.lang === "hi" ? "hi-IN" : STATE.lang === "ne" ? "ne-NP" : "en-US";
+      showToast("🎙️ Listening... Say: Start Meditation, Sita Ram Jaap, Play Hanuman Chalisa, Open Panchang, Start Aarti");
+      rec.onresult = (e) => {
+        const cmd = e.results[0][0].transcript.toLowerCase();
+        if (cmd.includes("meditation") || cmd.includes("ध्यान")) navigate("meditation");
+        else if (cmd.includes("jaap") || cmd.includes("sita ram") || cmd.includes("जप")) navigate("jaap");
+        else if (cmd.includes("hanuman") || cmd.includes("bhajan") || cmd.includes("chalisa")) { navigate("bhajans"); playTrack(0); }
+        else if (cmd.includes("panchang") || cmd.includes("पंचांग")) navigate("panchang");
+        else if (cmd.includes("aarti") || cmd.includes("mandir") || cmd.includes("आरती")) { navigate("mandir"); audioEngine.playBell(); }
+        else if (cmd.includes("gita") || cmd.includes("गीता")) navigate("home");
+        else showToast(`Heard: "${cmd}"`);
+      };
+      rec.onerror = () => showToast("Voice recognition ended. Please try again.");
+      rec.start();
+    }
+
+    /* =====================================================================
+       6. NAVIGATION & MODALS
+       ===================================================================== */
+    function navigate(view) {
+      STATE.currentView = view;
+      document.querySelectorAll(".nav-pill").forEach(b => {
+        const active = b.dataset.nav === view;
+        b.style.backgroundColor = active ? "var(--accent)" : "transparent";
+        b.style.color = active ? "var(--accent-text)" : "var(--text-main)";
+      });
+      document.querySelectorAll(".mnav-btn").forEach(b => {
+        const active = b.dataset.mnav === view;
+        b.style.color = active ? "var(--accent)" : "var(--text-muted)";
+        b.style.fontWeight = active ? "700" : "500";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderView();
+    }
+
+    function resetJaapMantra(mode) {
+      const p = getProfile();
+      const stats = p.jaapStats[mode];
+      if (!stats) return;
+      stats.today = 0;
+      stats.lifetime = 0;
+      stats.malas = 0;
+      p.jaapToday = p.jaapStats.sitaram.today + p.jaapStats.omnamah.today;
+      p.jaapLifetime = p.jaapStats.sitaram.lifetime + p.jaapStats.omnamah.lifetime;
+      p.malasCompleted = p.jaapStats.sitaram.malas + p.jaapStats.omnamah.malas;
+      saveState();
+      showToast(`${mode === "omnamah" ? "Om Namah Shivaya" : "Sita Ram"} counters reset.`);
+      renderView();
+    }
+
+    function openModal(html) {
+      document.getElementById("modal-content").innerHTML = `
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border hover:opacity-75" style="border-color: var(--border);">✕</button>
+        ${html}`;
+      document.getElementById("modal-overlay").classList.remove("hidden");
+    }
+    function closeModal() { document.getElementById("modal-overlay").classList.add("hidden"); }
+
+    function openMoreMenu() {
+      openModal(`
+        <h3 class="font-serif-title text-xl font-bold mb-4">More Spiritual Tools</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="closeModal(); navigate('meditation')" class="card-soft p-4 text-left font-medium">🧘 Meditation</button>
+          <button onclick="closeModal(); navigate('panchang')" class="card-soft p-4 text-left font-medium">📅 Panchang</button>
+          <button onclick="closeModal(); navigate('dailypath')" class="card-soft p-4 text-left font-medium">🌅 Daily Path</button>
+          <button onclick="closeModal(); navigate('profile')" class="card-soft p-4 text-left font-medium">📓 Profile & Journal</button>
+          <button onclick="closeModal(); toggleTVMode(true)" class="card-soft p-4 text-left font-medium">📺 TV Mandir Mode</button>
+        </div>
+      `);
+    }
+
+    function openSearchModal() {
+      openModal(`
+        <h3 class="font-serif-title text-xl font-bold mb-3">Universal Search</h3>
+        <input id="u-search-input" type="text" oninput="runUniversalSearch(this.value)" placeholder="Search bhajans, mantras, Gita, festivals, deities..." class="w-full p-3 rounded-xl border mb-4" style="background: var(--bg-soft); border-color: var(--border);" autofocus />
+        <div id="u-search-results" class="space-y-2 text-sm max-h-72 overflow-y-auto"></div>
+      `);
+      runUniversalSearch("");
+    }
+
+    function runUniversalSearch(q) {
+      const query = q.trim().toLowerCase();
+      const box = document.getElementById("u-search-results");
+      const items = [];
+      BHAJAN_LIBRARY.forEach((b, i) => {
+        if (!query || b.title.toLowerCase().includes(query) || b.deity.toLowerCase().includes(query))
+          items.push(`<button onclick="closeModal(); navigate('bhajans'); playTrack(${i})" class="w-full text-left p-3 rounded-xl card-soft hover:opacity-80">🎵 <b>${b.title}</b> <span class="opacity-70">• Bhajan</span></button>`);
+      });
+      DEITIES.forEach(d => {
+        if (!query || d.name.toLowerCase().includes(query))
+          items.push(`<button onclick="closeModal(); STATE.selectedDeity='${d.id}'; navigate('mandir')" class="w-full text-left p-3 rounded-xl card-soft hover:opacity-80">${d.emoji} <b>${d.name}</b> <span class="opacity-70">• Digital Mandir</span></button>`);
+      });
+      FESTIVALS.forEach(f => {
+        if (!query || f.name.toLowerCase().includes(query) || f.sig.toLowerCase().includes(query))
+          items.push(`<button onclick="closeModal(); navigate('panchang')" class="w-full text-left p-3 rounded-xl card-soft hover:opacity-80">📅 <b>${f.name}</b> <span class="opacity-70">• ${f.month}</span></button>`);
+      });
+      box.innerHTML = items.length ? items.slice(0, 12).join("") : `<p class="opacity-70 py-4 text-center">No matching spiritual entries found.</p>`;
+    }
+
+    function toggleTVMode(show) {
+      const overlay = document.getElementById("tv-mode-overlay");
+      overlay.classList.toggle("hidden", !show);
+      if (show) {
+        const d = DEITIES.find(x => x.id === STATE.selectedDeity) || DEITIES[0];
+        document.getElementById("tv-deity-subtitle").textContent = d.name;
+        document.getElementById("tv-deity-sanskrit").textContent = d.mantra;
+        const updateClock = () => {
+          document.getElementById("tv-clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        };
+        updateClock();
+        clearInterval(window._tvClockTimer);
+        window._tvClockTimer = setInterval(updateClock, 1000);
+      } else {
+        clearInterval(window._tvClockTimer);
+      }
+    }
+
+    /* =====================================================================
+       7. AUDIO PLAYER (Bhajan Sagar + Mini Player)
+       ===================================================================== */
+    function playTrack(idx) {
+      STATE.currentTrackIdx = (idx + BHAJAN_LIBRARY.length) % BHAJAN_LIBRARY.length;
+      const track = BHAJAN_LIBRARY[STATE.currentTrackIdx];
+      STATE.isPlaying = true;
+      audioEngine.startDrone(track.droneFreq || 136.1);
+      updateMiniPlayer();
+      showToast(`Playing ambient tone for ${track.title}`);
+    }
+    function togglePlayCurrent() {
+      STATE.isPlaying = !STATE.isPlaying;
+      if (STATE.isPlaying) {
+        const track = BHAJAN_LIBRARY[STATE.currentTrackIdx];
+        audioEngine.startDrone(track.droneFreq || 136.1);
+      } else {
+        audioEngine.stopDrone();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      }
+      updateMiniPlayer();
+    }
+    function nextTrack() { playTrack(STATE.currentTrackIdx + 1); }
+    function prevTrack() { playTrack(STATE.currentTrackIdx - 1); }
+    function closeMiniPlayer() {
+      STATE.isPlaying = false;
+      audioEngine.stopDrone();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("mini-player").classList.add("hidden");
+    }
+    function updateMiniPlayer() {
+      const mp = document.getElementById("mini-player");
+      const track = BHAJAN_LIBRARY[STATE.currentTrackIdx];
+      mp.classList.remove("hidden");
+      document.getElementById("mp-title").textContent = track.title;
+      document.getElementById("mp-subtitle").textContent = `${track.deity} • Synthesized Tanpura / Optional TTS`;
+      document.getElementById("mp-play-btn").textContent = STATE.isPlaying ? "⏸" : "▶";
+    }
+
+    /* =====================================================================
+       8. VIEW RENDERERS
+       ===================================================================== */
+    function renderView() {
+      const main = document.getElementById("app-main");
+      switch (STATE.currentView) {
+        case "home": main.innerHTML = renderHome(); break;
+        case "meditation": main.innerHTML = renderMeditation(); break;
+        case "bhajans": main.innerHTML = renderBhajans(); break;
+        case "jaap": main.innerHTML = renderJaap(); break;
+        case "mandir": main.innerHTML = renderMandir(); break;
+        case "panchang": main.innerHTML = renderPanchang(); break;
+        case "dailypath": main.innerHTML = renderDailyPath(); break;
+        case "profile": main.innerHTML = renderProfile(); break;
+        default: main.innerHTML = renderHome();
+      }
+      applyPreferences();
+      if (STATE.currentView === "home") startHomeClock();
+      else clearInterval(window._homeClockTimer);
+    }
+
+    function startHomeClock() {
+      clearInterval(window._homeClockTimer);
+      const update = () => {
+        const clock = document.getElementById("home-clock");
+        if (clock) clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      };
+      update();
+      window._homeClockTimer = setInterval(update, 1000);
+    }
+
+    /* --- 8.1 HOME DASHBOARD --- */
+    function renderHome() {
+      const t = I18N[STATE.lang] || I18N.en;
+      const p = getProfile();
+      const loc = LOCATIONS[STATE.location];
+      const g = GITA_VERSES[STATE.gitaIdx % GITA_VERSES.length];
+      const gMeaning = STATE.lang === "hi" ? g.hi : STATE.lang === "ne" ? g.ne : g.en;
+      const progressPct = Math.min(100, Math.round(((Math.min(p.jaapToday, 108) / 108) * 50) + (p.meditationMins > 0 ? 25 : 0) + (p.aartiCount > 0 ? 25 : 0)));
+
+      return `
+        <div class="view-section space-y-6">
+          <!-- Greeting Hero -->
+          <section class="hero-surface p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold" style="background: var(--bg-surface); border: 1px solid var(--border); color: var(--accent-dark);">
+                <span>🪔</span><span>Peace in Every Breath. Devotion in Every Heart.</span>
+              </div>
+              <h1 class="font-temple text-3xl sm:text-5xl tracking-wide">${t.greeting}</h1>
+              <p class="text-base sm:text-lg" style="color: var(--text-muted);">${t.greetingSub}</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="navigate('jaap')" class="btn-primary px-5 py-2.5 font-semibold text-sm flex items-center gap-2">📿 Start Sita Ram Jaap</button>
+                <button onclick="navigate('mandir')" class="btn-outline px-5 py-2.5 font-semibold text-sm flex items-center gap-2">🪔 Visit Digital Mandir</button>
+              </div>
+            </div>
+            <!-- Small Diya Illustration -->
+            <div class="shrink-0">
+              <svg viewBox="0 0 140 140" class="w-28 h-28 sm:w-36 sm:h-36">
+                <circle cx="70" cy="70" r="58" fill="var(--mandala-color)" />
+                <ellipse cx="70" cy="104" rx="44" ry="13" fill="#92400E" />
+                <path d="M28 100 Q70 130 112 100 Q98 92 70 92 Q42 92 28 100Z" fill="var(--accent)" />
+                <g class="diya-flame">
+                  <path d="M70 32 C88 60 88 85 70 96 C52 85 52 60 70 32Z" fill="#F59E0B" />
+                  <path d="M70 48 C80 68 80 83 70 92 C60 83 60 68 70 48Z" fill="#FEF08A" />
+                </g>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Top 2-Column Dashboard: Panchang & Daily Gita -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Today's Panchang -->
+            <div class="card-base p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-serif-title text-xl font-bold">📅 Today's Panchang</h2>
+                  <p class="text-xs" style="color: var(--text-muted);">${new Date().toDateString()} • <span id="home-clock"></span> • ${loc.name}</p>
+                </div>
+                <select onchange="STATE.location=this.value; saveState(); renderView();" class="btn-outline px-2.5 py-1.5 text-xs">
+                  ${Object.entries(LOCATIONS).map(([k, v]) => `<option value="${k}" ${STATE.location === k ? "selected" : ""}>${v.name}</option>`).join("")}
+                </select>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+                <div class="card-soft p-3"><div class="text-xs opacity-70">Tithi</div><div class="font-semibold">Margashirsha Purnima</div></div>
+                <div class="card-soft p-3"><div class="text-xs opacity-70">Nakshatra</div><div class="font-semibold">Ardra</div></div>
+                <div class="card-soft p-3"><div class="text-xs opacity-70">Paksha</div><div class="font-semibold">Shukla Paksha</div></div>
+                <div class="card-soft p-3"><div class="text-xs opacity-70">Sunrise</div><div class="font-semibold">🌅 ${loc.sunrise}</div></div>
+                <div class="card-soft p-3"><div class="text-xs opacity-70">Sunset</div><div class="font-semibold">🌇 ${loc.sunset}</div></div>
+                <div class="card-soft p-3"><div class="text-xs opacity-70">Rahu Kaal</div><div class="font-semibold text-xs">${loc.rahu}</div></div>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1" style="color: var(--text-muted);">
+                <span>Upcoming: <b>Makar / Maghe Sankranti</b></span>
+                <button onclick="navigate('panchang')" class="font-semibold underline" style="color: var(--accent);">Full Calendar →</button>
+              </div>
+            </div>
+
+            <!-- Daily Gita Shloka -->
+            <div class="card-base p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h2 class="font-serif-title text-xl font-bold">📖 ${t.dailyGita}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background: var(--bg-accent-soft); color: var(--accent-dark);">Ch ${g.ch} : Verse ${g.v}</span>
+                </div>
+                <p class="font-devanagari text-lg font-semibold leading-relaxed whitespace-pre-line mb-2">${g.sanskrit}</p>
+                <p class="text-sm leading-relaxed" style="color: var(--text-muted);">${gMeaning}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t" style="border-color: var(--border);">
+                <button onclick="speakText(GITA_VERSES[STATE.gitaIdx].sanskrit, 'hi-IN', 0.82)" class="btn-primary px-3.5 py-2 text-xs font-semibold">🔊 Listen (Device TTS)</button>
+                <button onclick="STATE.gitaIdx=(STATE.gitaIdx+1)%GITA_VERSES.length; renderView();" class="btn-outline px-3.5 py-2 text-xs font-semibold">Next Verse</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Streak & Daily Progress -->
+          <div class="card-base p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div>
+                <h2 class="font-serif-title text-lg font-bold">🔥 ${t.streakTitle}</h2>
+                <p class="text-xs" style="color: var(--text-muted);">Personal sadhana tracker • Keep going at your own peaceful pace</p>
+              </div>
+              <div class="flex items-center gap-3 text-sm font-semibold">
+                <span class="px-3 py-1 rounded-full" style="background: var(--bg-accent-soft); color: var(--accent-dark);">🔥 ${p.streak} Day Streak</span>
+                <span>${progressPct}% Today</span>
+              </div>
+            </div>
+            <div class="w-full h-3 rounded-full overflow-hidden mb-4" style="background: var(--bg-soft);">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${progressPct}%; background: var(--accent);"></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-sm">
+              <div class="card-soft p-3"><div class="text-xl font-bold">${p.jaapToday}</div><div class="text-xs opacity-75">Jaap Today</div></div>
+              <div class="card-soft p-3"><div class="text-xl font-bold">${p.meditationMins}m</div><div class="text-xs opacity-75">Meditation</div></div>
+              <div class="card-soft p-3"><div class="text-xl font-bold">${p.aartiCount}</div><div class="text-xs opacity-75">Aarti Sessions</div></div>
+              <div class="card-soft p-3"><div class="text-xl font-bold">${p.malasCompleted}</div><div class="text-xs opacity-75">Malas Done</div></div>
+            </div>
+          </div>
+
+          <!-- Quick Access Grid -->
+          <section>
+            <h2 class="font-serif-title text-xl font-bold mb-3">${t.quickAccess}</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              ${[
+                ["meditation", "🧘", "Morning Meditation"],
+                ["jaap", "📿", "Sita Ram 108 Jaap"],
+                ["bhajans", "🎵", "Bhajan Sagar"],
+                ["mandir", "🪔", "Digital Mandir"],
+                ["panchang", "📅", "Today's Panchang"],
+                ["dailypath", "🌅", "Daily Nitya Path"],
+                ["bhajans", "🌙", "Sleep Sounds"],
+                ["profile", "📓", "Profile & Journal"]
+              ].map(([view, icon, label]) => `
+                <button onclick="navigate('${view}')" class="card-base p-4 flex flex-col items-center text-center gap-2 hover:scale-[1.02] transition">
+                  <span class="text-2xl">${icon}</span>
+                  <span class="text-sm font-semibold">${label}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMeditation() {
+      return `
+        <div class="view-section max-w-3xl mx-auto space-y-6">
+          <div>
+            <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">🧘 <span data-i18n="meditationTitle">Meditation & Breathing</span></h1>
+            <p class="text-sm" style="color: var(--text-muted);" data-i18n="meditationSub">Choose a peaceful rhythm, follow the circle, and let the timer record your completed session.</p>
+          </div>
+
+          <div class="card-base p-6 text-center space-y-5">
+            <div id="breath-circle" class="breathing-circle w-52 h-52 mx-auto rounded-full flex items-center justify-center border-4" style="background: var(--bg-accent-soft); border-color: var(--accent);">
+              <div>
+                <div id="breath-phase" class="font-serif-title text-2xl font-bold">Ready</div>
+                <div id="breath-timer" class="text-4xl font-mono font-bold mt-2">05:00</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${[
+                ["br-in", "Inhale", "4"],
+                ["br-hold", "Hold", "0"],
+                ["br-out", "Exhale", "6"],
+                ["br-dur", "Minutes", "5"]
+              ].map(([id, label, value]) => `
+                <label class="card-soft p-3 text-sm">
+                  <span class="block text-xs opacity-70 mb-1">${label}</span>
+                  <input id="${id}" type="number" min="${id === "br-hold" ? "0" : "1"}" max="${id === "br-dur" ? "90" : "30"}" value="${value}" class="w-full p-2 rounded-lg border" style="background: var(--bg-surface); border-color: var(--border);" />
+                </label>
+              `).join("")}
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="startBreathingSession()" class="btn-primary px-6 py-3 font-semibold">▶ <span data-i18n="startSession">Start Session</span></button>
+              <button onclick="stopBreathingSession()" class="btn-outline px-6 py-3 font-semibold">■ <span data-i18n="stopSession">Stop</span></button>
+              <button onclick="resetMeditationSession()" class="btn-outline px-6 py-3 font-semibold">↺ Reset Session</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- 8.3 SITA RAM & OM NAMAH SHIVAYA NAAM JAAP --- */
+    function getJaapDeitySVG(mode) {
+      if (mode === "omnamah") {
+        // Tasteful inline SVG illustration for Bholenath (Lord Shiva)
+        return `
+          <div class="relative rounded-2xl p-4 flex flex-col items-center text-white shadow-lg overflow-hidden" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 55%, #0E7490 100%); border: 1.5px solid #67E8F9;">
+            <svg viewBox="0 0 260 155" class="w-full max-w-[260px] h-auto" aria-label="Bholenath Lord Shiva Devotional Artwork">
+              <defs>
+                <radialGradient id="shivaHalo" cx="50%" cy="45%" r="45%">
+                  <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#0E7490" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="130" cy="72" r="62" fill="url(#shivaHalo)" />
+              <!-- Crescent Moon -->
+              <path d="M114 24 A12 12 0 1 0 128 38 A10 10 0 1 1 114 24Z" fill="#FEF08A" />
+              <!-- Trishul -->
+              <g stroke="#FBBF24" stroke-width="3" fill="none" stroke-linecap="round">
+                <line x1="205" y1="22" x2="205" y2="142" />
+                <path d="M190 36 Q190 56 205 56 Q220 56 220 36" />
+                <line x1="205" y1="22" x2="205" y2="56" />
+              </g>
+              <!-- Damru -->
+              <g transform="translate(182, 74)">
+                <polygon points="0,0 14,10 0,20" fill="#D97706" />
+                <polygon points="28,0 14,10 28,20" fill="#D97706" />
+                <line x1="14" y1="10" x2="24" y2="26" stroke="#FEF08A" stroke-width="1.5" />
+              </g>
+              <!-- Sacred Ganga Stream -->
+              <path d="M126 30 Q105 42 98 62 Q92 84 62 110 Q42 125 22 135" stroke="#7DD3FC" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85" />
+              <!-- Shivling & Pedestal -->
+              <rect x="92" y="114" width="76" height="16" rx="8" fill="#334155" stroke="#94A3B8" stroke-width="1.5" />
+              <path d="M84 114 Q130 128 176 114 L168 106 Q130 114 92 106 Z" fill="#475569" />
+              <path d="M108 108 L108 72 A22 22 0 0 1 152 72 L152 108 Z" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.5" />
+              <!-- Tripundra & Third Eye -->
+              <line x1="118" y1="72" x2="142" y2="72" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="118" y1="78" x2="142" y2="78" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="118" y1="84" x2="142" y2="84" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="130" cy="78" r="3.2" fill="#EF4444" />
+              <!-- Sacred Om -->
+              <text x="52" y="66" fill="#FEF08A" font-size="28" font-weight="bold">ॐ</text>
+            </svg>
+            <div class="text-sm font-semibold text-cyan-200 mt-1">भोलेनाथ • भगवान शिव</div>
+            <div class="text-xs text-cyan-100/80">हर हर महादेव 🙏</div>
+          </div>
+        `;
+      }
+      // Tasteful inline SVG illustration for Shri Ram, Sita Mata & Hanuman Ji
+      return `
+        <div class="relative rounded-2xl p-4 flex flex-col items-center text-white shadow-lg overflow-hidden" style="background: linear-gradient(135deg, #7C2D12 0%, #B45309 55%, #D97706 100%); border: 1.5px solid #FDE68A;">
+          <svg viewBox="0 0 260 155" class="w-full max-w-[260px] h-auto" aria-label="Shri Ram Sita Mata and Hanuman Ji Devotional Artwork">
+            <defs>
+              <radialGradient id="ramHalo" cx="50%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="130" cy="75" r="68" fill="url(#ramHalo)" />
+            <!-- Shri Ram Bow (Dhanush) -->
+            <path d="M98 22 Q68 72 98 122" stroke="#FEF08A" stroke-width="4" fill="none" stroke-linecap="round" />
+            <line x1="98" y1="22" x2="98" y2="122" stroke="#FDE68A" stroke-width="1.4" opacity="0.85" />
+            <!-- Shri Ram Crown & Tilak Silhouette -->
+            <circle cx="122" cy="60" r="16" fill="#0F172A" opacity="0.9" />
+            <path d="M110 47 L116 32 L122 42 L128 32 L134 47 Z" fill="#FBBF24" />
+            <path d="M100 116 Q122 80 144 116 Z" fill="#1E3A8A" opacity="0.92" />
+            <!-- Mata Sita Silhouette & Lotus -->
+            <circle cx="158" cy="64" r="14" fill="#451A03" opacity="0.9" />
+            <path d="M148 52 L158 38 L168 52 Z" fill="#FBBF24" />
+            <path d="M138 116 Q158 82 178 116 Z" fill="#BE123C" opacity="0.92" />
+            <!-- Hanuman Ji Devotional Silhouette & Gada -->
+            <circle cx="62" cy="84" r="12" fill="#9A3412" />
+            <path d="M46 122 Q62 96 78 122 Z" fill="#EA580C" />
+            <line x1="42" y1="86" x2="54" y2="118" stroke="#FBBF24" stroke-width="3" />
+            <circle cx="40" cy="84" r="7" fill="#FBBF24" />
+            <!-- Lotus Base -->
+            <path d="M35 128 Q130 148 225 128 Q195 118 130 118 Q65 118 35 128Z" fill="#F43F5E" opacity="0.8" />
+            <text x="192" y="54" fill="#FEF08A" font-size="22" font-weight="bold">श्री</text>
+          </svg>
+          <div class="text-sm font-semibold text-amber-100 mt-1">श्री राम • माता सीता • हनुमान जी</div>
+          <div class="text-xs text-amber-100/85">जय सिया राम 🙏</div>
+        </div>
+      `;
+    }
+
+    function renderJaap() {
+      const p = getProfile();
+      const mode = STATE.activeJaapMantra;
+      const stats = p.jaapStats[mode];
+      const isShiva = mode === "omnamah";
+      const titleDeva = isShiva ? "ॐ नमः शिवाय" : "सीता राम";
+      const subDeva = isShiva ? "हर हर महादेव 🙏" : "जय सिया राम 🙏";
+      const progress = (stats.today % stats.target) / stats.target;
+      const dashOffset = 2 * Math.PI * 104 * (1 - progress);
+      const currentInMala = stats.today % stats.target;
+
+      return `
+        <div class="view-section max-w-3xl mx-auto space-y-5 text-center">
+          <!-- Dual Mantra Selector -->
+          <div class="inline-flex p-1.5 rounded-2xl border gap-1.5" style="background: var(--bg-soft); border-color: var(--border);">
+            <button onclick="switchJaapMantra('sitaram')" class="px-5 py-2 rounded-xl text-sm font-bold transition ${!isShiva ? "btn-primary" : ""}">
+              🏹 Sita Ram
+            </button>
+            <button onclick="switchJaapMantra('omnamah')" class="px-5 py-2 rounded-xl text-sm font-bold transition ${isShiva ? "btn-primary" : ""}">
+              🔱 Om Namah Shivaya
+            </button>
+          </div>
+
+          <div class="relative">
+            <h1 class="font-temple text-3xl sm:text-5xl tracking-wide" style="color: var(--accent-dark);">${titleDeva}</h1>
+            <p class="font-devanagari text-lg font-medium mt-1">${subDeva}</p>
+            <button onclick="resetJaapMantra('${mode}')"
+              class="btn-outline px-2.5 py-1 text-xs font-semibold absolute right-0 top-0"
+              title="Reset ${isShiva ? "Om Namah Shivaya" : "Sita Ram"} counters">
+              ↺ Reset
+            </button>
+          </div>
+
+          <!-- Devotional Artwork Card -->
+          <div class="max-w-md mx-auto">
+            ${getJaapDeitySVG(mode)}
+          </div>
+
+          <!-- Presets -->
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            ${[11, 21, 51, 108, 216, 501, 1008].map(n => `
+              <button onclick="getProfile().jaapStats['${mode}'].target=${n}; saveState(); renderView();" class="px-3.5 py-1.5 rounded-full text-sm font-semibold border transition ${stats.target === n ? "btn-primary border-transparent" : "btn-outline"}">${n}</button>
+            `).join("")}
+            <label class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm" style="border-color: var(--border);">
+              <span>Custom</span>
+              <input type="number" min="11" max="1008" value="${stats.target}" onchange="setJaapTarget(this.value)" class="w-20 px-2 py-1 rounded-lg border" style="background: var(--bg-surface); border-color: var(--border);" />
+            </label>
+          </div>
+
+          <!-- Circular 108-Bead Mala -->
+          <div class="card-base p-6 sm:p-8 flex flex-col items-center gap-5">
+            <button onclick="incrementJaap()" class="relative w-64 h-64 rounded-full flex items-center justify-center active:scale-95 transition-transform focus:outline-none">
+              <svg viewBox="0 0 240 240" class="absolute inset-0 w-full h-full -rotate-90">
+                <circle cx="120" cy="120" r="104" fill="none" stroke="var(--border)" stroke-width="10" stroke-dasharray="6 6" />
+                <circle cx="120" cy="120" r="104" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="${2 * Math.PI * 104}" stroke-dashoffset="${dashOffset}" style="transition: stroke-dashoffset 0.25s ease;" />
+              </svg>
+              <div class="z-10 flex flex-col items-center">
+                <span class="font-temple text-2xl sm:text-3xl" style="color: var(--accent-dark);">${titleDeva}</span>
+                <span class="text-5xl font-bold mt-1">${currentInMala}</span>
+                <span class="text-xs opacity-70 mt-1">of ${stats.target} • Tap to Count</span>
+              </div>
+            </button>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button onclick="incrementJaap()" class="btn-primary px-7 py-3 font-bold text-base">📿 <span data-i18n="tapCount">Tap Count (+1)</span></button>
+              <button id="auto-jaap-btn" onclick="toggleAutoJaap()" class="btn-outline px-5 py-3 font-semibold">${STATE.jaapAutoTimer ? "⏸ Pause Auto" : "▶ "}<span data-i18n="autoChant">Auto Chant</span></button>
+              <select onchange="STATE.jaapSpeed=parseFloat(this.value)" class="btn-outline px-3 py-3 text-sm">
+                <option value="0.5" ${STATE.jaapSpeed === 0.5 ? "selected" : ""}>0.5x</option>
+                <option value="0.75" ${STATE.jaapSpeed === 0.75 ? "selected" : ""}>0.75x</option>
+                <option value="1" ${STATE.jaapSpeed === 1 ? "selected" : ""}>1x</option>
+                <option value="1.25" ${STATE.jaapSpeed === 1.25 ? "selected" : ""}>1.25x</option>
+                <option value="1.5" ${STATE.jaapSpeed === 1.5 ? "selected" : ""}>1.5x</option>
+                <option value="2" ${STATE.jaapSpeed === 2 ? "selected" : ""}>2x</option>
+              </select>
+            </div>
+            <p class="text-xs opacity-70">Auto-chant uses soft Web Audio chime & optional device TTS.</p>
+          </div>
+
+          <!-- Independent Stats for Selected Mantra -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="card-base p-4"><div class="text-2xl font-bold">${stats.today}</div><div class="text-xs opacity-75" data-i18n="dailyTotal">Daily Total</div></div>
+            <div class="card-base p-4"><div class="text-2xl font-bold">${stats.malas}</div><div class="text-xs opacity-75" data-i18n="malasDone">Malas Done</div></div>
+            <div class="card-base p-4"><div class="text-2xl font-bold">${stats.lifetime}</div><div class="text-xs opacity-75" data-i18n="lifetimeTotal">Lifetime Total</div></div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function switchJaapMantra(mode) {
+      if (STATE.jaapAutoTimer) {
+        clearInterval(STATE.jaapAutoTimer);
+        STATE.jaapAutoTimer = null;
+      }
+      STATE.activeJaapMantra = mode;
+      saveState();
+      renderView();
+    }
+
+    function setJaapTarget(value) {
+      const target = Math.min(1008, Math.max(11, Math.round(Number(value) || 108)));
+      getProfile().jaapStats[STATE.activeJaapMantra].target = target;
+      saveState();
+      renderView();
+    }
+
+    function incrementJaap() {
+      const p = getProfile();
+      const mode = STATE.activeJaapMantra;
+      const stats = p.jaapStats[mode];
+      const isShiva = mode === "omnamah";
+      stats.today++;
+      stats.lifetime++;
+      p.jaapToday++;
+      p.jaapLifetime++;
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (stats.today % stats.target === 0) {
+        stats.malas++;
+        p.malasCompleted++;
+        audioEngine.playBell(0.6);
+        openModal(`
+          <div class="text-center py-4 space-y-3">
+            <div class="text-5xl">🙏🪔</div>
+            <h2 class="font-temple text-3xl" style="color: var(--accent-dark);">${isShiva ? "हर हर महादेव!" : "जय सिया राम!"}</h2>
+            <p class="text-base">You have peacefully completed <b>${stats.target} chants</b> of <b>${isShiva ? "Om Namah Shivaya" : "Sita Ram"}</b>.</p>
+            <p class="text-sm opacity-80">May peace, strength, and devotion illuminate your day.</p>
+            <button onclick="closeModal()" class="btn-primary px-6 py-2.5 font-semibold mt-2">Continue with Gratitude</button>
+          </div>
+        `);
+      } else {
+        audioEngine.playSoftChime();
+      }
+      saveState();
+      if (STATE.currentView === "jaap") renderView();
+    }
+
+    function toggleAutoJaap() {
+      if (STATE.jaapAutoTimer) {
+        clearInterval(STATE.jaapAutoTimer);
+        STATE.jaapAutoTimer = null;
+        renderView();
+        return;
+      }
+      const phrase = STATE.activeJaapMantra === "omnamah" ? "ॐ नमः शिवाय" : "सीता राम";
+      const intervalMs = Math.max(700, Math.round(1800 / STATE.jaapSpeed));
+      STATE.jaapAutoTimer = setInterval(() => {
+        incrementJaap();
+        speakText(phrase, "hi-IN", Math.min(1.4, STATE.jaapSpeed * 0.95));
+      }, intervalMs);
+      renderView();
+    }
+
+    /* --- 8.4 DIGITAL MANDIR & AARTI (Full Screen Capable) --- */
+    function toggleMandirFullscreen(enable) {
+      STATE.mandirFullscreen = enable;
+      renderView();
+    }
+
+    function renderMandir() {
+      const d = DEITIES.find(x => x.id === STATE.selectedDeity) || DEITIES[0];
+      const mandirTodos = readMandirTodos();
+      if (STATE.mandirFullscreen) {
+        return `
+          <div id="mandir-stage" class="fixed inset-0 z-[92] flex flex-col items-center justify-between p-5 sm:p-10 text-white overflow-hidden" style="width:100vw; height:100vh; background: radial-gradient(circle at center, #5C280E 0%, #240F05 60%, #0E0501 100%);">
+            <div class="w-full flex items-center justify-between z-10">
+              <div class="text-left">
+                <p class="text-xs uppercase tracking-widest text-amber-300/80">Virtual Garbhagriha • Full Screen</p>
+                <h2 class="font-serif-title text-2xl sm:text-3xl text-amber-200 font-bold">${d.emoji} ${d.name}</h2>
+              </div>
+              <button onclick="toggleMandirFullscreen(false)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-amber-100 font-semibold text-sm border border-amber-300/40">✕ Exit Full Screen</button>
+            </div>
+
+            <div class="flex flex-col items-center text-center my-auto z-10">
+              <p class="font-temple text-3xl sm:text-5xl text-amber-300 mb-6">${d.mantra}</p>
+              <div class="relative w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full bg-amber-500/25 blur-3xl"></div>
+                <div class="smoke-puff absolute top-2 left-10 w-3 h-3 rounded-full bg-white/30"></div>
+                <div class="smoke-puff absolute top-6 left-12 w-2.5 h-2.5 rounded-full bg-white/25" style="animation-delay:1.1s"></div>
+                <svg viewBox="0 0 200 200" class="w-48 h-48 sm:w-60 sm:h-60 relative z-10">
+                  <ellipse cx="100" cy="145" rx="68" ry="20" fill="#92400E" />
+                  <path d="M35 140 Q100 185 165 140 Q145 128 100 128 Q55 128 35 140Z" fill="#D97706" />
+                  <ellipse cx="100" cy="138" rx="52" ry="12" fill="#78350F" />
+                  <g class="diya-flame">
+                    <path d="M100 45 C128 85 128 118 100 135 C72 118 72 85 100 45Z" fill="#F59E0B" />
+                    <path d="M100 68 C116 95 116 116 100 130 C84 116 84 95 100 68Z" fill="#FEF08A" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 z-10 pb-2">
+              <button onclick="audioEngine.playBell(); logAarti();" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-base shadow-xl">🔔 Ring Ghanti</button>
+              <button onclick="audioEngine.playShankh()" class="px-6 py-3.5 rounded-2xl bg-amber-700/85 hover:bg-amber-600 text-white font-bold text-base border border-amber-300/40">🐚 Blow Shankh</button>
+              <button onclick="showerFlowers()" class="px-6 py-3.5 rounded-2xl bg-rose-600/85 hover:bg-rose-500 text-white font-bold text-base">🌺 Pushpa Varsha</button>
+              <button onclick="toggleOmDrone()" class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-amber-200 font-semibold text-base border border-amber-300/30">ॐ Aarti Ambience</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-section space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">🪔 <span data-i18n="mandirTitle">Digital Mandir & Aarti</span></h1>
+              <p class="text-sm" style="color: var(--text-muted);" data-i18n="mandirSub">Ring the ghanti, blow the shankh, offer flowers & perform Aarti.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="toggleMandirFullscreen(true)" class="btn-primary px-4 py-2 text-sm font-semibold">⛶ <span data-i18n="fullScreenMandir">Full Screen Mandir</span></button>
+              <button onclick="toggleTVMode(true)" class="btn-outline px-4 py-2 text-sm font-semibold">📺 <span data-i18n="tvMode">TV Mode</span></button>
+            </div>
+          </div>
+
+          <!-- Compact Digital Mandir -->
+          <div class="card-base p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif-title text-xl font-bold">Small-Screen Digital Mandir</h2>
+                <p class="text-xs" style="color: var(--text-muted);">Choose a deity and perform the daily rituals.</p>
+              </div>
+              <button onclick="toggleMandirFullscreen(true)" class="btn-primary px-4 py-2.5 text-sm font-semibold">⛶ Enter Full Mode</button>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${DEITIES.map(deity => `
+                <button onclick="STATE.selectedDeity='${deity.id}'; renderView();" class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap border ${STATE.selectedDeity === deity.id ? "btn-primary border-transparent" : "btn-outline"}">
+                  ${deity.emoji} ${deity.name}
+                </button>
+              `).join("")}
+            </div>
+
+            <div id="mandir-stage" class="relative overflow-hidden rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center text-white shadow-2xl" style="background: radial-gradient(circle at top, #5C280E 0%, #2B1206 60%, #140802 100%); border: 2px solid #D97706;">
+              <p class="text-xs uppercase tracking-widest text-amber-300/80">Virtual Garbhagriha</p>
+              <h2 class="font-serif-title text-2xl sm:text-3xl text-amber-200 font-bold">${d.emoji} ${d.name}</h2>
+              <p class="font-temple text-lg sm:text-xl text-amber-300 mt-2 mb-4">${d.mantra}</p>
+
+              <div class="relative w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center mb-4">
+                <div class="absolute inset-0 rounded-full bg-amber-500/20 blur-2xl"></div>
+                <div class="smoke-puff absolute top-2 left-8 w-3 h-3 rounded-full bg-white/30"></div>
+                <div class="smoke-puff absolute top-5 left-10 w-2.5 h-2.5 rounded-full bg-white/25" style="animation-delay:1.1s"></div>
+                <svg viewBox="0 0 200 200" class="w-36 h-36 sm:w-44 sm:h-44 relative z-10">
+                  <ellipse cx="100" cy="145" rx="68" ry="20" fill="#92400E" />
+                  <path d="M35 140 Q100 185 165 140 Q145 128 100 128 Q55 128 35 140Z" fill="#D97706" />
+                  <ellipse cx="100" cy="138" rx="52" ry="12" fill="#78350F" />
+                  <g class="diya-flame">
+                    <path d="M100 45 C128 85 128 118 100 135 C72 118 72 85 100 45Z" fill="#F59E0B" />
+                    <path d="M100 68 C116 95 116 116 100 130 C84 116 84 95 100 68Z" fill="#FEF08A" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 z-10">
+                <button onclick="audioEngine.playBell()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-sm">🔔 Digital Bell</button>
+                <button onclick="audioEngine.playBell(); logAarti();" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">🪔 Do Aarti</button>
+                <button onclick="audioEngine.playShankh()" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-sm">🐚 Shankh</button>
+                <button onclick="performMandirRitual('Deep')" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-sm">🪔 Deep</button>
+                <button onclick="performMandirRitual('Agarbatti')" class="px-4 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-600 text-white font-semibold text-sm">🪵 Agarbatti</button>
+                <button onclick="performMandirRitual('Tika')" class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-semibold text-sm">🔴 Tika</button>
+                <button onclick="showerFlowers()" class="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-semibold text-sm">🌺 Ful / Flowers</button>
+                <button onclick="performMandirRitual('Mala')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm">📿 Mala</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Aarti To-Do -->
+          <div class="card-base p-5">
+            <h2 class="font-serif-title text-lg font-bold mb-3">Daily Aarti To-Do</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              ${[
+                "Cleanse hands & take a calm breath",
+                "Light the Deep & offer Agarbatti",
+                "Offer Tika, Ful / Flowers & Mala",
+                "Ring the Digital Bell & perform Aarti",
+                "Offer simple prasad with gratitude",
+                "Close with a silent prayer for all beings"
+              ].map((step, i) => `
+                <label class="card-soft p-3 flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" ${mandirTodos[i] ? "checked" : ""} class="w-5 h-5 accent-amber-600" onchange="saveMandirTodo(${i}, this.checked)" />
+                  <span>${step}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Emotion-Based Recommender -->
+          <div class="card-base p-5">
+            <h2 class="font-serif-title text-lg font-bold mb-3">How are you feeling today?</h2>
+            <div class="flex flex-wrap gap-2 mb-3">
+              ${["Happy", "Calm", "Okay", "Low", "Stressed", "Anxious", "Lonely", "Tired", "Unable to sleep"].map(e =>
+                `<button onclick="recommendEmotion('${e}')" class="btn-outline px-3.5 py-1.5 text-sm">${e}</button>`
+              ).join("")}
+            </div>
+            <div id="emotion-rec" class="card-soft p-3 text-sm">Tap an emotion above for a gentle meditation recommendation.</div>
+          </div>
+
+          <!-- 7 Chakras -->
+          <div class="card-base p-5">
+            <h2 class="font-serif-title text-lg font-bold mb-3">Awaken – The 7 Chakras</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${CHAKRAS.map(c => `
+                <div class="card-soft p-4 flex items-start gap-3">
+                  <div class="w-4 h-4 rounded-full mt-1 shrink-0" style="background: ${c.color};"></div>
+                  <div>
+                    <div class="font-semibold text-sm">${c.name} <span class="font-devanagari opacity-80">${c.sanskrit}</span></div>
+                    <div class="text-xs opacity-80 mt-0.5">${c.focus}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function recommendEmotion(mood) {
+      const map = {
+        "Happy": "Practice a 5-minute Gratitude & Metta (loving-kindness) meditation.",
+        "Calm": "Enjoy 10 minutes of silent Om Awareness or So-Ham breath watching.",
+        "Okay": "Try 4-4-6 Morning Breathing for 5 minutes to bring steady energy.",
+        "Low": "Listen to soft Shri Ram Stuti and practice self-compassion Metta meditation.",
+        "Stressed": "Extended exhale (4s in, 6s out) activates the body's natural calm response.",
+        "Anxious": "Ground yourself with Muladhara focus and slow 4-4-6 breathing.",
+        "Lonely": "Chant Sita Ram gently or send loving wishes to all beings in Metta.",
+        "Tired": "Try a 5-minute body scan relaxation with gentle Temple Ambience.",
+        "Unable to sleep": "Open Bhajans → Sleep Sounds mixer and set a 30-min Rain + Om timer."
+      };
+      document.getElementById("emotion-rec").innerHTML = `<b>For "${mood}":</b> ${map[mood] || "Take three deep, peaceful breaths."}`;
+    }
+
+    function startBreathingSession() {
+      stopBreathingSession();
+      const tIn = Math.max(2, parseInt(document.getElementById("br-in").value) || 4);
+      const tHold = Math.max(0, parseInt(document.getElementById("br-hold").value) || 0);
+      const tOut = Math.max(2, parseInt(document.getElementById("br-out").value) || 6);
+      const mins = parseInt(document.getElementById("br-dur").value) || 5;
+      STATE.medRemaining = mins * 60;
+
+      const phases = [{ label: "Inhale", sec: tIn, scale: 1.22 }];
+      if (tHold > 0) phases.push({ label: "Hold", sec: tHold, scale: 1.22 });
+      phases.push({ label: "Exhale", sec: tOut, scale: 0.85 });
+
+      let phaseIdx = 0;
+      const runPhase = () => {
+        const ph = phases[phaseIdx];
+        const circle = document.getElementById("breath-circle");
+        const label = document.getElementById("breath-phase");
+        if (circle && label) {
+          label.textContent = ph.label;
+          circle.style.transform = `scale(${ph.scale})`;
+        }
+        audioEngine.playSoftChime();
+        phaseIdx = (phaseIdx + 1) % phases.length;
+        STATE.medPhaseTimer = setTimeout(runPhase, ph.sec * 1000);
+      };
+      runPhase();
+
+      STATE.medTimer = setInterval(() => {
+        STATE.medRemaining--;
+        const m = String(Math.floor(STATE.medRemaining / 60)).padStart(2, "0");
+        const s = String(STATE.medRemaining % 60).padStart(2, "0");
+        const timerEl = document.getElementById("breath-timer");
+        if (timerEl) timerEl.textContent = `${m}:${s}`;
+        if (STATE.medRemaining <= 0) {
+          stopBreathingSession();
+          audioEngine.playBell();
+          getProfile().meditationMins += mins;
+          saveState();
+          showToast(`🙏 Peaceful completion! +${mins} meditation mins logged.`);
+        }
+      }, 1000);
+    }
+
+    function stopBreathingSession() {
+      clearInterval(STATE.medTimer);
+      clearTimeout(STATE.medPhaseTimer);
+      const circle = document.getElementById("breath-circle");
+      const label = document.getElementById("breath-phase");
+      if (circle) circle.style.transform = "scale(1)";
+      if (label) label.textContent = "Ready";
+    }
+
+    function resetMeditationSession() {
+      stopBreathingSession();
+      document.getElementById("br-in").value = "4";
+      document.getElementById("br-hold").value = "0";
+      document.getElementById("br-out").value = "6";
+      document.getElementById("br-dur").value = "5";
+      STATE.medRemaining = 300;
+      document.getElementById("breath-timer").textContent = "05:00";
+      showToast("Meditation session reset.");
+    }
+
+    /* --- 8.3 SITA RAM NAAM JAAP --- */
+    function legacyRenderJaap() {
+      const p = getProfile();
+      const progress = (p.jaapToday % STATE.jaapTarget) / STATE.jaapTarget;
+      const dashOffset = 2 * Math.PI * 104 * (1 - progress);
+      const currentInMala = p.jaapToday % STATE.jaapTarget;
+
+      return `
+        <div class="view-section max-w-3xl mx-auto space-y-6 text-center">
+          <div>
+            <h1 class="font-temple text-3xl sm:text-5xl tracking-wide" style="color: var(--accent-dark);">सीता राम</h1>
+            <p class="font-devanagari text-lg font-medium mt-1">जय सिया राम 🙏</p>
+          </div>
+
+          <!-- Presets -->
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            ${[11, 21, 51, 108, 216, 501, 1008].map(n => `
+              <button onclick="STATE.jaapTarget=${n}; renderView();" class="px-3.5 py-1.5 rounded-full text-sm font-semibold border transition ${STATE.jaapTarget === n ? "btn-primary border-transparent" : "btn-outline"}">${n}</button>
+            `).join("")}
+          </div>
+
+          <!-- Circular 108-Bead Mala -->
+          <div class="card-base p-6 sm:p-8 flex flex-col items-center gap-5">
+            <button onclick="incrementJaap()" class="relative w-64 h-64 rounded-full flex items-center justify-center active:scale-95 transition-transform focus:outline-none">
+              <svg viewBox="0 0 240 240" class="absolute inset-0 w-full h-full -rotate-90">
+                <circle cx="120" cy="120" r="104" fill="none" stroke="var(--border)" stroke-width="10" stroke-dasharray="6 6" />
+                <circle cx="120" cy="120" r="104" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="${2 * Math.PI * 104}" stroke-dashoffset="${dashOffset}" style="transition: stroke-dashoffset 0.25s ease;" />
+              </svg>
+              <div class="z-10 flex flex-col items-center">
+                <span class="font-temple text-3xl" style="color: var(--accent-dark);">सीता राम</span>
+                <span class="text-5xl font-bold mt-1">${currentInMala}</span>
+                <span class="text-xs opacity-70 mt-1">of ${STATE.jaapTarget} • Tap to Count</span>
+              </div>
+            </button>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button onclick="incrementJaap()" class="btn-primary px-7 py-3 font-bold text-base">📿 Tap Count (+1)</button>
+              <button id="auto-jaap-btn" onclick="toggleAutoJaap()" class="btn-outline px-5 py-3 font-semibold">${STATE.jaapAutoTimer ? "⏸ Pause Auto" : "▶ Auto Chant"}</button>
+              <select onchange="STATE.jaapSpeed=parseFloat(this.value)" class="btn-outline px-3 py-3 text-sm">
+                <option value="0.5" ${STATE.jaapSpeed === 0.5 ? "selected" : ""}>0.5x</option>
+                <option value="0.75" ${STATE.jaapSpeed === 0.75 ? "selected" : ""}>0.75x</option>
+                <option value="1" ${STATE.jaapSpeed === 1 ? "selected" : ""}>1x</option>
+                <option value="1.25" ${STATE.jaapSpeed === 1.25 ? "selected" : ""}>1.25x</option>
+                <option value="1.5" ${STATE.jaapSpeed === 1.5 ? "selected" : ""}>1.5x</option>
+                <option value="2" ${STATE.jaapSpeed === 2 ? "selected" : ""}>2x</option>
+              </select>
+            </div>
+            <p class="text-xs opacity-70">Auto-chant uses soft Web Audio chime & optional device TTS (transparently synthesized).</p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="card-base p-4"><div class="text-2xl font-bold">${p.jaapToday}</div><div class="text-xs opacity-75">Daily Total</div></div>
+            <div class="card-base p-4"><div class="text-2xl font-bold">${p.malasCompleted}</div><div class="text-xs opacity-75">Malas Done</div></div>
+            <div class="card-base p-4"><div class="text-2xl font-bold">${p.jaapLifetime}</div><div class="text-xs opacity-75">Lifetime Total</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function legacyIncrementJaap() {
+      const p = getProfile();
+      p.jaapToday++;
+      p.jaapLifetime++;
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (p.jaapToday % STATE.jaapTarget === 0) {
+        p.malasCompleted++;
+        audioEngine.playBell(0.6);
+        openModal(`
+          <div class="text-center py-4 space-y-3">
+            <div class="text-5xl">🙏🪔</div>
+            <h2 class="font-temple text-3xl" style="color: var(--accent-dark);">जय सिया राम!</h2>
+            <p class="text-base">You have peacefully completed <b>${STATE.jaapTarget} chants</b>.</p>
+            <p class="text-sm opacity-80">May peace, strength, and devotion illuminate your day.</p>
+            <button onclick="closeModal()" class="btn-primary px-6 py-2.5 font-semibold mt-2">Continue with Gratitude</button>
+          </div>
+        `);
+      } else {
+        audioEngine.playSoftChime();
+      }
+      saveState();
+      if (STATE.currentView === "jaap") renderView();
+    }
+
+    function legacyToggleAutoJaap() {
+      if (STATE.jaapAutoTimer) {
+        clearInterval(STATE.jaapAutoTimer);
+        STATE.jaapAutoTimer = null;
+        renderView();
+        return;
+      }
+      const intervalMs = Math.max(700, Math.round(1800 / STATE.jaapSpeed));
+      STATE.jaapAutoTimer = setInterval(() => {
+        incrementJaap();
+        speakText("सीता राम", "hi-IN", Math.min(1.4, STATE.jaapSpeed * 0.95));
+      }, intervalMs);
+      renderView();
+    }
+
+    /* --- 8.4 DIGITAL MANDIR & AARTI --- */
+    function legacyRenderMandir() {
+      const d = DEITIES.find(x => x.id === STATE.selectedDeity) || DEITIES[0];
+      return `
+        <div class="view-section space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">🪔 Digital Mandir & Aarti</h1>
+              <p class="text-sm" style="color: var(--text-muted);">Ring the ghanti, blow the shankh, offer flowers & perform Aarti.</p>
+            </div>
+            <button onclick="toggleTVMode(true)" class="btn-primary px-4 py-2 text-sm font-semibold">📺 TV / Large-Screen Mode</button>
+          </div>
+
+          <!-- Deity Selector -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${DEITIES.map(deity => `
+              <button onclick="STATE.selectedDeity='${deity.id}'; renderView();" class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap border ${STATE.selectedDeity === deity.id ? "btn-primary border-transparent" : "btn-outline"}">
+                ${deity.emoji} ${deity.name}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Sanctuary Stage -->
+          <div id="mandir-stage" class="relative overflow-hidden rounded-3xl p-8 flex flex-col items-center text-center text-white shadow-2xl" style="background: radial-gradient(circle at top, #5C280E 0%, #2B1206 60%, #140802 100%); border: 2px solid #D97706;">
+            <p class="text-xs uppercase tracking-widest text-amber-300/80 mb-1">Virtual Garbhagriha</p>
+            <h2 class="font-serif-title text-3xl text-amber-200 font-bold">${d.emoji} ${d.name}</h2>
+            <p class="font-temple text-xl sm:text-2xl text-amber-300 mt-2 mb-6">${d.mantra}</p>
+
+            <!-- Glowing Diya + Incense Smoke -->
+            <div class="relative w-44 h-44 flex items-center justify-center mb-6">
+              <div class="absolute inset-0 rounded-full bg-amber-500/20 blur-2xl"></div>
+              <div class="smoke-puff absolute top-2 left-8 w-3 h-3 rounded-full bg-white/30"></div>
+              <div class="smoke-puff absolute top-4 left-10 w-2 h-2 rounded-full bg-white/25" style="animation-delay:1.2s"></div>
+              <svg viewBox="0 0 200 200" class="w-40 h-40 relative z-10">
+                <ellipse cx="100" cy="145" rx="68" ry="20" fill="#92400E" />
+                <path d="M35 140 Q100 185 165 140 Q145 128 100 128 Q55 128 35 140Z" fill="#D97706" />
+                <ellipse cx="100" cy="138" rx="52" ry="12" fill="#78350F" />
+                <g class="diya-flame">
+                  <path d="M100 45 C128 85 128 118 100 135 C72 118 72 85 100 45Z" fill="#F59E0B" />
+                  <path d="M100 68 C116 95 116 116 100 130 C84 116 84 95 100 68Z" fill="#FEF08A" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Interactive Ritual Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 z-10">
+              <button onclick="audioEngine.playBell(); logAarti();" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold shadow">🔔 Ring Ghanti</button>
+              <button onclick="audioEngine.playShankh()" class="px-5 py-3 rounded-2xl bg-amber-700/80 hover:bg-amber-600 text-white font-semibold border border-amber-300/40">🐚 Blow Shankh</button>
+              <button onclick="showerFlowers()" class="px-5 py-3 rounded-2xl bg-rose-600/80 hover:bg-rose-500 text-white font-semibold">🌺 Pushpa Varsha</button>
+              <button onclick="toggleOmDrone()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-amber-200 font-semibold border border-amber-300/30">ॐ Aarti Ambience</button>
+              <button onclick="toggleMandirFullscreen(true)" class="px-5 py-3 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold">⛶ Full Screen</button>
+            </div>
+          </div>
+
+          <!-- Guided Puja Steps -->
+          <div class="card-base p-5">
+            <h2 class="font-serif-title text-lg font-bold mb-3">Guided Daily Puja Checklist</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              ${["1. Cleanse hands & take a calm breath (Achaman)", "2. Light the Diya & offer incense (Deep & Dhoop)", "3. Offer flowers & water (Pushpa & Arghya)", "4. Ring Ghanti & sing Aarti with devotion", "5. Offer simple prasad with gratitude", "6. Close with silent prayer for all beings (Shanti)"].map(step => `
+                <label class="card-soft p-3 flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 accent-amber-600" />
+                  <span>${step}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function logAarti() {
+      getProfile().aartiCount++;
+      saveState();
+      showToast("🪔 Bell rung — Aarti blessing recorded!");
+    }
+
+    function performMandirRitual(ritual) {
+      audioEngine.playSoftChime();
+      showToast(`${ritual} offered with devotion.`);
+    }
+
+    function saveMandirTodo(index, checked) {
+      const todos = readMandirTodos();
+      todos[index] = checked;
+      localStorage.setItem("sanatan_mandir_todos", JSON.stringify(todos));
+    }
+
+    function readMandirTodos() {
+      try {
+        const value = JSON.parse(localStorage.getItem("sanatan_mandir_todos") || "[]");
+        return Array.isArray(value) ? value : [];
+      } catch {
+        localStorage.removeItem("sanatan_mandir_todos");
+        return [];
+      }
+    }
+
+    function showerFlowers() {
+      const stage = document.getElementById("mandir-stage");
+      if (!stage) return;
+      const flowers = ["🌺", "🌼", "🌸", "🪷", "🌹"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("div");
+        el.className = "petal text-2xl";
+        el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+        el.style.left = Math.random() * 94 + "%";
+        el.style.animationDelay = Math.random() * 1.1 + "s";
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+      audioEngine.playSoftChime();
+    }
+
+    /* --- 8.5 BHAJAN SAGAR & SLEEP SOUNDS --- */
+    function renderBhajans() {
+      return `
+        <div class="view-section space-y-6">
+          <div>
+            <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">🎵 <span data-i18n="bhajansTitle">Bhajan Sagar & Sleep Sounds</span></h1>
+            <p class="text-sm" style="color: var(--text-muted);" data-i18n="bhajansSub">Synthesized tanpura/Om tones & optional device voice synthesis.</p>
+          </div>
+
+          <!-- Devotional Library -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${BHAJAN_LIBRARY.map((b, i) => `
+              <div class="card-base p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="font-semibold truncate">${b.title}</div>
+                  <div class="text-xs opacity-75">${b.cat} • ${b.deity} • ${b.duration}</div>
+                  <div class="font-devanagari text-xs opacity-70 truncate mt-1">${b.text}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="playTrack(${i})" class="btn-primary px-3 py-2 text-xs font-semibold">▶ Play</button>
+                  <button onclick="speakText(BHAJAN_LIBRARY[${i}].text, 'hi-IN', 0.85)" class="btn-outline px-2.5 py-2 text-xs" title="Read with Device TTS">🗣️</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Sleep & Relaxation Sound Mixer -->
+          <div class="card-base p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif-title text-xl font-bold">🌙 Sleep & Relaxation Sound Mixer</h2>
+                <p class="text-xs" style="color: var(--text-muted);">Mix real-time Web Audio ambience & set a peaceful sleep timer.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="sleep-timer-sel" class="btn-outline px-3 py-1.5 text-sm">
+                  <option value="15">15 min timer</option>
+                  <option value="30" selected>30 min timer</option>
+                  <option value="45">45 min timer</option>
+                  <option value="60">60 min timer</option>
+                  <option value="90">90 min timer</option>
+                </select>
+                <button onclick="startSleepTimer()" class="btn-primary px-4 py-1.5 text-sm font-semibold" data-i18n="startTimer">Start Timer</button>
+              </div>
+            </div>
+            <div id="sleep-timer-status" class="text-xs font-semibold" style="color: var(--accent-dark);"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${[
+                ["rain", "🌧️ Soft Rain"],
+                ["river", "🌊 Flowing River"],
+                ["wind", "🍃 Gentle Wind"],
+                ["temple", "🔔 Temple Ambience"],
+                ["night", "🌌 Night Hum"]
+              ].map(([id, label]) => `
+                <div class="card-soft p-4 space-y-2">
+                  <div class="font-semibold text-sm">${label}</div>
+                  <input type="range" min="0" max="1" step="0.05" value="0" oninput="audioEngine.setNoiseChannel('${id}', parseFloat(this.value), '${id}')" class="w-full" />
+                </div>
+              `).join("")}
+              <div class="card-soft p-4 flex flex-col justify-between gap-2">
+                <div class="font-semibold text-sm">ॐ Om Chanting Drone</div>
+                <button onclick="toggleOmDrone()" class="btn-outline py-1.5 text-xs font-semibold">Toggle Om Drone</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startSleepTimer() {
+      const mins = parseInt(document.getElementById("sleep-timer-sel").value) || 30;
+      clearInterval(STATE.sleepTimerInterval);
+      STATE.sleepTimerRemaining = mins * 60;
+      showToast(`🌙 Sleep timer set for ${mins} minutes.`);
+      STATE.sleepTimerInterval = setInterval(() => {
+        STATE.sleepTimerRemaining--;
+        const el = document.getElementById("sleep-timer-status");
+        if (el) el.textContent = `Sleep Timer active: ${Math.floor(STATE.sleepTimerRemaining / 60)}m ${STATE.sleepTimerRemaining % 60}s remaining`;
+        if (STATE.sleepTimerRemaining <= 0) {
+          clearInterval(STATE.sleepTimerInterval);
+          audioEngine.stopAllMixer();
+          audioEngine.stopDrone();
+          if (el) el.textContent = "Timer ended — peaceful rest. 🙏";
+        }
+      }, 1000);
+    }
+
+    /* --- 8.6 PANCHANG & FESTIVAL CALENDAR --- */
+    function renderPanchang() {
+      const loc = LOCATIONS[STATE.location];
+      return `
+        <div class="view-section space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">📅 <span data-i18n="panchangTitle">Hindu Panchang & Festivals</span></h1>
+              <p class="text-sm" style="color: var(--text-muted);">${loc.note}</p>
+            </div>
+            <select onchange="STATE.location=this.value; saveState(); renderView();" class="btn-outline px-3 py-2 text-sm">
+              ${Object.entries(LOCATIONS).map(([k, v]) => `<option value="${k}" ${STATE.location === k ? "selected" : ""}>${v.name}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="card-base p-4"><div class="text-xs opacity-70">Sunrise</div><div class="text-lg font-bold">🌅 ${loc.sunrise}</div></div>
+            <div class="card-base p-4"><div class="text-xs opacity-70">Sunset</div><div class="text-lg font-bold">🌇 ${loc.sunset}</div></div>
+            <div class="card-base p-4"><div class="text-xs opacity-70">Rahu Kaal</div><div class="text-sm font-bold">${loc.rahu}</div></div>
+            <div class="card-base p-4"><div class="text-xs opacity-70">Tithi</div><div class="text-sm font-bold">Margashirsha Purnima</div></div>
+          </div>
+
+          <h2 class="font-serif-title text-xl font-bold">Major Festivals (India & Nepal)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${FESTIVALS.map((f, i) => `
+              <div class="card-base p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-base">${f.name}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0" style="background: var(--bg-accent-soft); color: var(--accent-dark);">${f.month}</span>
+                  </div>
+                  <p class="text-sm opacity-80 mt-2">${f.sig}</p>
+                </div>
+                <button onclick="openFestivalModal(${i})" class="btn-outline py-2 text-xs font-semibold">View Puja Vidhi, Samagri & Regional Notes →</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function openFestivalModal(idx) {
+      const f = FESTIVALS[idx];
+      openModal(`
+        <h2 class="font-serif-title text-2xl font-bold mb-1">${f.name}</h2>
+        <p class="text-xs mb-4" style="color: var(--accent-dark);">Typically observed in ${f.month}</p>
+        <div class="space-y-3 text-sm">
+          <div class="card-soft p-3"><b>Significance:</b> ${f.sig}</div>
+          <div class="card-soft p-3"><b>Puja Vidhi:</b> ${f.vidhi}</div>
+          <div class="card-soft p-3"><b>Required Samagri:</b> ${f.samagri}</div>
+          <div class="card-soft p-3"><b>Sacred Mantra:</b> <span class="font-devanagari font-semibold">${f.mantra}</span></div>
+          <div class="card-soft p-3"><b>India & Nepal Traditions:</b> ${f.region}</div>
+        </div>
+      `);
+    }
+
+    /* --- 8.8 EDITABLE DAILY NITYA PATH --- */
+    function renderDailyPath() {
+      const p = getProfile();
+      const renderList = (key, title, icon) => {
+        const list = p[key];
+        return `
+          <div class="card-base p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-serif-title text-lg font-bold">${icon} ${title}</h2>
+              <span class="text-xs opacity-70">${list.filter(x => x.done).length}/${list.length} done</span>
+            </div>
+            <div class="space-y-2">
+              ${list.map((item, i) => `
+                <div class="card-soft p-3 flex items-center justify-between gap-2">
+                  <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                    <input type="checkbox" ${item.done ? "checked" : ""} onchange="togglePathItem('${key}', ${i}, this.checked)" class="w-5 h-5 shrink-0" style="accent-color: var(--accent);" />
+                    <span class="${item.done ? "line-through opacity-60" : ""} font-medium text-sm break-words">${item.text}</span>
+                  </label>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="editPathItem('${key}', ${i})" class="px-2 py-1 rounded-lg border text-xs hover:opacity-80" style="border-color: var(--border);" title="Edit">✏️</button>
+                    <button onclick="deletePathItem('${key}', ${i})" class="px-2 py-1 rounded-lg border text-xs hover:opacity-80 text-red-600" style="border-color: var(--border);" title="Delete">🗑️</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="flex gap-2 pt-2">
+              <input id="add-${key}" type="text" placeholder="Add new routine step..." class="flex-1 px-3 py-2 rounded-xl border text-sm" style="background: var(--bg-soft); border-color: var(--border);" />
+              <button onclick="addPathItem('${key}')" class="btn-primary px-4 py-2 text-sm font-semibold shrink-0">+ Add</button>
+            </div>
+          </div>
+        `;
+      };
+
+      return `
+        <div class="view-section max-w-3xl mx-auto space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">🌅 <span data-i18n="dailyPathTitle">Daily Nitya Path</span></h1>
+              <p class="text-sm" style="color: var(--text-muted);">Customize your morning & evening routines as you wish. Changes save automatically.</p>
+            </div>
+            <button onclick="resetDailyPath()" class="btn-outline px-4 py-2 text-xs font-semibold">↺ <span data-i18n="resetDefaults">Reset Defaults</span></button>
+          </div>
+          ${renderList("dailyPathMorning", "Morning Routine", "☀️")}
+          ${renderList("dailyPathEvening", "Evening Routine", "🌙")}
+        </div>
+      `;
+    }
+
+    function togglePathItem(key, idx, checked) {
+      getProfile()[key][idx].done = checked;
+      saveState();
+      renderView();
+    }
+    function addPathItem(key) {
+      const inp = document.getElementById(`add-${key}`);
+      const text = inp.value.trim();
+      if (!text) return;
+      getProfile()[key].push({ text, done: false });
+      saveState();
+      renderView();
+    }
+    function editPathItem(key, idx) {
+      const current = getProfile()[key][idx].text;
+      const updated = prompt("Edit routine item:", current);
+      if (updated && updated.trim()) {
+        getProfile()[key][idx].text = updated.trim();
+        saveState();
+        renderView();
+      }
+    }
+    function deletePathItem(key, idx) {
+      getProfile()[key].splice(idx, 1);
+      saveState();
+      renderView();
+    }
+    function resetDailyPath() {
+      const p = getProfile();
+      p.dailyPathMorning = DEFAULT_MORNING_PATH.map(x => ({ ...x }));
+      p.dailyPathEvening = DEFAULT_EVENING_PATH.map(x => ({ ...x }));
+      saveState();
+      showToast("Daily Nitya Path reset to defaults.");
+      renderView();
+    }
+
+    /* --- 8.9 SINGLE USER PROFILE, BADGES & PRIVATE JOURNAL --- */
+    function renderProfile() {
+      const p = getProfile();
+      const badges = [
+        ["First Step", p.jaapLifetime >= 1, "🌱"],
+        ["Naam Bhakt", p.jaapLifetime >= 108, "📿"],
+        ["Peace Seeker", p.meditationMins >= 5, "🧘"],
+        ["Aarti Devotee", p.aartiCount >= 1, "🪔"],
+        ["Nitya Sadhak", p.streak >= 3, "🔥"],
+        ["Ram Bhakt", p.malasCompleted >= 5, "🏹"]
+      ];
+
+      return `
+        <div class="view-section max-w-4xl mx-auto space-y-6">
+          <div>
+            <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">👤 <span data-i18n="profileTitle">Personal Profile & Private Journal</span></h1>
+            <p class="text-sm" style="color: var(--text-muted);">Your personal sadhana progress, milestones, and private reflections stored on this device.</p>
+          </div>
+
+          <!-- Personal Stats Summary -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="card-base p-4"><div class="text-2xl font-bold">${p.jaapStats.sitaram.lifetime}</div><div class="text-xs opacity-75">Sita Ram Jaap</div></div>
+            <div class="card-base p-4"><div class="text-2xl font-bold">${p.jaapStats.omnamah.lifetime}</div><div class="text-xs opacity-75">Om Namah Shivaya</div></div>
+            <div class="card-base p-4"><div class="text-2xl font-bold">${p.meditationMins}m</div><div class="text-xs opacity-75">Meditation</div></div>
+            <div class="card-base p-4"><div class="text-2xl font-bold">🔥 ${p.streak}</div><div class="text-xs opacity-75">Day Streak</div></div>
+          </div>
+
+          <!-- Badges -->
+          <div class="card-base p-5">
+            <h2 class="font-serif-title text-lg font-bold mb-3">Encouraging Milestones & Badges</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${badges.map(([label, unlocked, icon]) => `
+                <div class="card-soft p-3.5 flex items-center gap-3 ${unlocked ? "" : "opacity-45 grayscale"}">
+                  <span class="text-2xl">${icon}</span>
+                  <div>
+                    <div class="font-semibold text-sm">${label}</div>
+                    <div class="text-xs opacity-75">${unlocked ? "Earned" : "Keep going"}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Private Spiritual Journal -->
+          <div class="card-base p-5 space-y-4">
+            <div>
+              <h2 class="font-serif-title text-lg font-bold">📓 Private Spiritual Journal</h2>
+              <p class="text-xs" style="color: var(--text-muted);">Stored strictly on your device in localStorage. Never shared.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <textarea id="journal-input" rows="2" placeholder="Write today's gratitude, prayer, or reflection..." class="flex-1 p-3 rounded-xl border text-sm" style="background: var(--bg-soft); border-color: var(--border);"></textarea>
+              <button onclick="addJournalEntry()" class="btn-primary px-5 py-2.5 font-semibold text-sm shrink-0" data-i18n="saveEntry">Save Entry</button>
+            </div>
+            <div class="space-y-2 max-h-64 overflow-y-auto">
+              ${p.journal.length ? p.journal.map(e => `
+                <div class="card-soft p-3 text-sm">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="text-xs font-semibold opacity-70">${e.date}</div>
+                    <button onclick="deleteJournalEntry(${p.journal.indexOf(e)})" class="px-2 py-1 rounded-lg border text-xs text-red-600" style="border-color: var(--border);" title="Delete entry">🗑️</button>
+                  </div>
+                  <div class="whitespace-pre-wrap">${escapeHtml(e.text)}</div>
+                </div>
+              `).join("") : `<p class="text-sm opacity-65 text-center py-4">Your journal is ready for your first reflection.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addJournalEntry() {
+      const inp = document.getElementById("journal-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      getProfile().journal.unshift({ date: new Date().toLocaleString(), text });
+      saveState();
+      showToast("Reflection saved privately.");
+      renderView();
+    }
+
+    function deleteJournalEntry(index) {
+      const journal = getProfile().journal;
+      if (index < 0 || index >= journal.length) return;
+      journal.splice(index, 1);
+      saveState();
+      showToast("Journal entry deleted.");
+      renderView();
+    }
+
+    function escapeHtml(value) {
+      const element = document.createElement("div");
+      element.textContent = value;
+      return element.innerHTML;
+    }
+
+    let authMode = "login";
+    let authUser = null;
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const register = mode === "register";
+      document.getElementById("auth-name-field").classList.toggle("hidden", !register);
+      document.getElementById("auth-login-tab").classList.toggle("btn-primary", !register);
+      document.getElementById("auth-register-tab").classList.toggle("btn-primary", register);
+      document.getElementById("auth-submit").textContent = register ? "Create Account" : "Sign In";
+      document.getElementById("auth-password").autocomplete = register ? "new-password" : "current-password";
+      document.getElementById("auth-status").textContent = "";
+    }
+
+    async function submitAuth(event) {
+      event.preventDefault();
+      const status = document.getElementById("auth-status");
+      const submit = document.getElementById("auth-submit");
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const displayName = document.getElementById("auth-name").value.trim();
+      status.textContent = "Please wait...";
+      submit.disabled = true;
+
+      try {
+        const endpoint = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, displayName })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          status.textContent = data.error || "Sign-in failed. Please try again.";
+          return;
+        }
+        await completeAuth(data);
+      } catch {
+        status.textContent = "Could not reach the server. Please check your connection.";
+      } finally {
+        submit.disabled = false;
+      }
+    }
+
+    async function completeAuth(user) {
+      authUser = user;
+      document.getElementById("auth-overlay").classList.add("hidden");
+      const label = document.getElementById("auth-user-label");
+      label.textContent = `${user.displayName || user.email} • ${user.role}`;
+      label.classList.remove("hidden");
+      document.getElementById("auth-logout-btn").classList.remove("hidden");
+      applyPreferences();
+      navigate("home");
+    }
+
+    async function initAuth() {
+      applyPreferences();
+      const params = new URLSearchParams(window.location.search);
+      try {
+        const providers = await fetch("/api/auth/providers", { cache: "no-store" }).then(response => response.json());
+        const googleButton = document.getElementById("google-auth-btn");
+        const appleButton = document.getElementById("apple-auth-btn");
+        googleButton.disabled = !providers.google;
+        appleButton.disabled = !providers.apple;
+        googleButton.title = providers.google ? "Sign in with Google" : "Google sign-in is not configured";
+        appleButton.title = providers.apple ? "Sign in with Apple" : "Apple sign-in is not configured";
+      } catch {
+        document.getElementById("auth-status").textContent = "Could not load sign-in options.";
+      }
+      try {
+        const response = await fetch("/api/auth/me", { cache: "no-store" });
+        if (response.ok) {
+          const user = await response.json();
+          if (user.authenticated) {
+            await completeAuth(user);
+          }
+          return;
+        }
+      } catch {
+        // The auth overlay remains visible and reports the connection failure below.
+      }
+
+      document.getElementById("auth-overlay").classList.remove("hidden");
+      document.getElementById("auth-status").textContent =
+        params.get("auth") === "error"
+          ? "External sign-in failed. Please try another method."
+          : "Sign in to continue.";
+    }
+
+    function startExternalAuth(provider) {
+      window.location.assign(`/api/auth/external/${provider}`);
+    }
+
+    async function logoutAuth() {
+      try {
+        await fetch("/api/auth/logout", { method: "POST" });
+      } finally {
+        window.location.assign("/");
+      }
+    }
+
+    /* =====================================================================
+       9. BOOTSTRAP
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", initAuth);
+  </script>
+  <script>
+    (() => {
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+      }
+    })();
+  </script>
+</body>
+</html>

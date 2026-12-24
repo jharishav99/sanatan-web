@@ -1,0 +1,18 @@
+{
+  "name": "SANATAN - Your Digital Mandir",
+  "short_name": "SANATAN",
+  "description": "A mobile-first digital mandir for daily devotion and spiritual practice.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f7f3",
+  "theme_color": "#15803d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

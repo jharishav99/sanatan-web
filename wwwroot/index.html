@@ -199,8 +199,9 @@
   <div id="toast" class="fixed top-4 right-4 z-[90] hidden px-5 py-3 rounded-2xl shadow-xl font-medium text-sm transition-all" style="background: var(--accent); color: var(--accent-text);"></div>
 
   <!-- Authentication Gate -->
-  <div id="auth-overlay" class="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto" style="background: var(--hero-grad);">
+  <div id="auth-overlay" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 overflow-y-auto" style="background: var(--hero-grad);">
     <div class="card-base w-full max-w-md p-6 sm:p-8 space-y-5">
+      <button onclick="closeAuthModal()" class="float-right w-9 h-9 rounded-full border text-lg" style="border-color: var(--border);" aria-label="Close sign-in">✕</button>
       <div class="text-center">
         <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl font-bold" style="background: var(--accent); color: var(--accent-text);">ॐ</div>
         <h1 class="font-temple text-3xl mt-3" style="color: var(--accent-dark);">SANATAN</h1>
@@ -338,8 +339,6 @@
           <span>📺</span><span>TV</span>
         </button>
 
-        <span id="auth-user-label" class="btn-outline px-2.5 py-1.5 text-xs shrink-0 hidden"></span>
-        <button id="auth-logout-btn" onclick="logoutAuth()" class="btn-outline px-2.5 py-1.5 text-xs sm:text-sm shrink-0 hidden">Logout</button>
       </div>
     </div>
 
@@ -574,7 +573,7 @@
       reducedMotion: localStorage.getItem("sanatan_motion") === "true",
       location: localStorage.getItem("sanatan_loc") || "janakpur",
       currentView: "home",
-      profile: storedSingleProfile || { ...DEFAULT_PROFILE_DATA },
+      profile: storedSingleProfile || JSON.parse(JSON.stringify(DEFAULT_PROFILE_DATA)),
       activeJaapMantra: localStorage.getItem("sanatan_active_jaap") || "sitaram",
       jaapAutoTimer: null,
       jaapSpeed: 1,
@@ -594,6 +593,16 @@
 
     function ensureProfileShape() {
       const p = STATE.profile;
+      p.jaapToday = Number(p.jaapToday ?? 0);
+      p.jaapLifetime = Number(p.jaapLifetime ?? 0);
+      p.malasCompleted = Number(p.malasCompleted ?? 0);
+      p.meditationMins = Number(p.meditationMins ?? 0);
+      p.aartiCount = Number(p.aartiCount ?? 0);
+      p.gitaRead = Number(p.gitaRead ?? 1);
+      p.streak = Number(p.streak ?? 3);
+      p.lastActiveDate = p.lastActiveDate || new Date().toDateString();
+      p.favorites = Array.isArray(p.favorites) ? p.favorites : [];
+      p.bookmarks = Array.isArray(p.bookmarks) ? p.bookmarks : [];
       p.jaapStats = p.jaapStats || {};
       p.jaapStats.sitaram = {
         today: Number(p.jaapStats.sitaram?.today ?? p.jaapToday ?? 0),
@@ -2296,6 +2305,16 @@
             <p class="text-sm" style="color: var(--text-muted);">Your personal sadhana progress, milestones, and private reflections stored on this device.</p>
           </div>
 
+          <div class="card-base p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-semibold">Optional account sign-in</div>
+              <p class="text-xs" style="color: var(--text-muted);">SANATAN works without an account. Sign in only if you want server-side admin access.</p>
+            </div>
+            <button id="profile-auth-btn" onclick="${authUser ? "logoutAuth()" : "openAuthModal()"}" class="btn-outline px-4 py-2 text-sm font-semibold">
+              ${authUser ? `Logout ${authUser.displayName || authUser.email}` : "Sign In"}
+            </button>
+          </div>
+
           <!-- Personal Stats Summary -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             <div class="card-base p-4"><div class="text-2xl font-bold">${p.jaapStats.sitaram.lifetime}</div><div class="text-xs opacity-75">Sita Ram Jaap</div></div>
@@ -2418,16 +2437,20 @@
     async function completeAuth(user) {
       authUser = user;
       document.getElementById("auth-overlay").classList.add("hidden");
-      const label = document.getElementById("auth-user-label");
-      label.textContent = `${user.displayName || user.email} • ${user.role}`;
-      label.classList.remove("hidden");
-      document.getElementById("auth-logout-btn").classList.remove("hidden");
-      applyPreferences();
-      navigate("home");
+      updateProfileAuthButton();
+      showToast(`Signed in as ${user.displayName || user.email}`);
     }
 
-    async function initAuth() {
-      applyPreferences();
+    function openAuthModal() {
+      document.getElementById("auth-overlay").classList.remove("hidden");
+      loadAuthProviders();
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-overlay").classList.add("hidden");
+    }
+
+    async function loadAuthProviders() {
       const params = new URLSearchParams(window.location.search);
       try {
         const providers = await fetch("/api/auth/providers", { cache: "no-store" }).then(response => response.json());
@@ -2440,24 +2463,36 @@
       } catch {
         document.getElementById("auth-status").textContent = "Could not load sign-in options.";
       }
+      document.getElementById("auth-status").textContent =
+        params.get("auth") === "error"
+          ? "External sign-in failed. Please try another method."
+          : "";
+    }
+
+    function updateProfileAuthButton() {
+      const button = document.getElementById("profile-auth-btn");
+      if (!button) return;
+      button.textContent = authUser
+        ? `Logout ${authUser.displayName || authUser.email}`
+        : "Sign In";
+      button.onclick = authUser ? logoutAuth : openAuthModal;
+    }
+
+    async function initAuth() {
+      applyPreferences();
+      navigate("home");
       try {
         const response = await fetch("/api/auth/me", { cache: "no-store" });
         if (response.ok) {
           const user = await response.json();
           if (user.authenticated) {
-            await completeAuth(user);
+            authUser = user;
+            updateProfileAuthButton();
           }
-          return;
         }
       } catch {
-        // The auth overlay remains visible and reports the connection failure below.
+        // Authentication is optional; local SANATAN remains available.
       }
-
-      document.getElementById("auth-overlay").classList.remove("hidden");
-      document.getElementById("auth-status").textContent =
-        params.get("auth") === "error"
-          ? "External sign-in failed. Please try another method."
-          : "Sign in to continue.";
     }
 
     function startExternalAuth(provider) {
@@ -2468,7 +2503,9 @@
       try {
         await fetch("/api/auth/logout", { method: "POST" });
       } finally {
-        window.location.assign("/");
+        authUser = null;
+        updateProfileAuthButton();
+        showToast("Signed out. Local SANATAN data remains on this device.");
       }
     }
 

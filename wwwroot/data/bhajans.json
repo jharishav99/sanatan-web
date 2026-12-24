@@ -1,0 +1,652 @@
+[
+  {
+    "id": "hanuman-chalisa",
+    "titleEn": "Hanuman Chalisa",
+    "titleHi": "हनुमान चालीसा",
+    "deity": "Hanuman",
+    "duration": "09:42",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "AETFvQonfV8",
+      "female": ""
+    },
+    "lyrics": "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि..."
+  },
+  {
+    "id": "bajrang-baan",
+    "titleEn": "Bajrang Baan",
+    "titleHi": "बजरंग बाण",
+    "deity": "Hanuman",
+    "duration": "03:31",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "dXl2NdlmeIE",
+      "female": ""
+    },
+    "lyrics": "निश्चय प्रेम प्रतीति ते, बिनय करैं सनमान..."
+  },
+  {
+    "id": "sankatmochan-hanumanashtak",
+    "titleEn": "Sankatmochan Hanumanashtak",
+    "titleHi": "संकटमोचन हनुमानाष्टक",
+    "deity": "Hanuman",
+    "duration": "06:15",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "HH_a6aRO1TE",
+      "female": ""
+    },
+    "lyrics": "बाल समय रबि भक्षि लियो तब, तीनहुँ लोक भयो अँधियारो..."
+  },
+  {
+    "id": "aarti-kije-hanuman-lala-ki",
+    "titleEn": "Aarti Kije Hanuman Lala Ki",
+    "titleHi": "आरती कीजै हनुमान लला की",
+    "deity": "Hanuman",
+    "duration": "04:51",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "r7GJ8GoGSD8",
+      "female": ""
+    },
+    "lyrics": "आरती कीजै हनुमान लला की। दुष्ट दलन रघुनाथ कला की..."
+  },
+  {
+    "id": "hanuman-bahuk",
+    "titleEn": "Hanuman Bahuk",
+    "titleHi": "हनुमान बाहुक",
+    "deity": "Hanuman",
+    "duration": "26:24",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "gujH1r4nS6M",
+      "female": ""
+    },
+    "lyrics": "सिंधु तरन, सिय सोच हरन, रबि बाल बरन तनु..."
+  },
+  {
+    "id": "shri-ram-chandra-kripalu",
+    "titleEn": "Shri Ram Chandra Kripalu (Ram Stuti)",
+    "titleHi": "श्री रामचन्द्र कृपालु भजुमन",
+    "deity": "Ram",
+    "duration": "06:07",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "igJHuojQHeo",
+      "female": "pifh2c7tvcM"
+    },
+    "lyrics": "श्रीरामचन्द्र कृपालु भजु मन हरण भवभय दारुणम्..."
+  },
+  {
+    "id": "ram-raksha-stotra",
+    "titleEn": "Ram Raksha Stotra",
+    "titleHi": "राम रक्षा स्तोत्र",
+    "deity": "Ram",
+    "duration": "09:42",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "7Pjl1EFIW6E",
+      "female": "-_axSlApc98"
+    },
+    "lyrics": "चरितं रघुनाथस्य शतकोटि प्रविस्तरम्..."
+  },
+  {
+    "id": "raghupati-raghav-raja-ram",
+    "titleEn": "Raghupati Raghav Raja Ram",
+    "titleHi": "रघुपति राघव राजा राम",
+    "deity": "Ram",
+    "duration": "06:21",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "nRJD6kldukQ",
+      "female": "Gtfufkz68KM"
+    },
+    "lyrics": "रघुपति राघव राजा राम, पतित पावन सीता राम..."
+  },
+  {
+    "id": "thumak-chalat-ramchandra",
+    "titleEn": "Thumak Chalat Ramchandra",
+    "titleHi": "ठुमक चलत रामचंद्र",
+    "deity": "Ram",
+    "duration": "05:19",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "PT1CwFIoc98",
+      "female": "mSTYCm4EICU"
+    },
+    "lyrics": "ठुमक चलत रामचंद्र बाबत पैजनिया..."
+  },
+  {
+    "id": "mangal-bhavan-amangal-hari",
+    "titleEn": "Mangal Bhavan Amangal Hari",
+    "titleHi": "मंगल भवन अमंगल हारी",
+    "deity": "Ram",
+    "duration": "15:08",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "1E07ULaUJuk",
+      "female": ""
+    },
+    "lyrics": "मंगल भवन अमंगल हारी, द्रवहु सुदसरथ अजर बिहारी..."
+  },
+  {
+    "id": "payoji-maine-ram-ratan-dhan",
+    "titleEn": "Payoji Maine Ram Ratan Dhan Payo",
+    "titleHi": "पायो जी मैंने राम रतन धन पायो",
+    "deity": "Ram",
+    "duration": "03:54",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "eVzyOEhTBy8"
+    },
+    "lyrics": "पायो जी मैंने राम रतन धन पायो..."
+  },
+  {
+    "id": "sita-ram-dhun",
+    "titleEn": "Sita Ram Naam Dhun",
+    "titleHi": "सीता राम नाम धुन",
+    "deity": "Ram",
+    "duration": "37:17",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "CQwVpvyfCDw",
+      "female": ""
+    },
+    "lyrics": "श्री राम जय राम जय जय राम, सीताराम सीताराम..."
+  },
+  {
+    "id": "ram-aarti",
+    "titleEn": "Shri Ramchandra Ji Ki Aarti",
+    "titleHi": "श्री रामायण जी की आरती",
+    "deity": "Ram",
+    "duration": "03:08",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "J5cllhBiAV0",
+      "female": "3_QR2HxO3N4"
+    },
+    "lyrics": "आरती श्री रामायण जी की। कीरति कलित ललित सिय पी की..."
+  },
+  {
+    "id": "achyutam-keshavam",
+    "titleEn": "Achyutam Keshavam",
+    "titleHi": "अच्युतम् केशवम्",
+    "deity": "Krishna",
+    "duration": "04:46",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "5-Xoh7jKVo8"
+    },
+    "lyrics": "अच्युतम् केशवम् कृष्ण दामोदरम्, राम नारायणम् जानकी वल्लभम्..."
+  },
+  {
+    "id": "madhurashtakam",
+    "titleEn": "Madhurashtakam",
+    "titleHi": "मधुराष्टकम्",
+    "deity": "Krishna",
+    "duration": "06:33",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "7D198nSeAT0",
+      "female": "4zduUByh2U4"
+    },
+    "lyrics": "अधरं मधुरं वदनं मधुरं नयनं मधुरं हसितं मधुरम्..."
+  },
+  {
+    "id": "hare-krishna-mahamantra",
+    "titleEn": "Hare Krishna Mahamantra",
+    "titleHi": "हरे कृष्ण महामंत्र",
+    "deity": "Krishna",
+    "duration": "24:29",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "Ykg-alEM3ls",
+      "female": "Zdcth9NndEA"
+    },
+    "lyrics": "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे, हरे राम हरे राम राम राम हरे हरे..."
+  },
+  {
+    "id": "yashomati-maiya-se",
+    "titleEn": "Yashomati Maiya Se Bole Nandlala",
+    "titleHi": "यशोमती मैया से बोले नंदलाला",
+    "deity": "Krishna",
+    "duration": "05:53",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "R8YNc6p51FM"
+    },
+    "lyrics": "यशोमती मैया से बोले नंदलाला, राधा क्यों गोरी मैं क्यों काला..."
+  },
+  {
+    "id": "govind-bolo-hari-gopal-bolo",
+    "titleEn": "Govind Bolo Hari Gopal Bolo",
+    "titleHi": "गोविंद बोलो हरि गोपाल बोलो",
+    "deity": "Krishna",
+    "duration": "29:27",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "QUw-FAmmaGw",
+      "female": "obppCkYGqI8"
+    },
+    "lyrics": "गोविंद बोलो हरि गोपाल बोलो, राधा रमण हरि गोपाल बोलो..."
+  },
+  {
+    "id": "krishna-chalisa",
+    "titleEn": "Shri Krishna Chalisa",
+    "titleHi": "श्री कृष्ण चालीसा",
+    "deity": "Krishna",
+    "duration": "09:58",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "wYCuWoA5vIA",
+      "female": ""
+    },
+    "lyrics": "बंशी शोभित कर मधुर, नील जलद तनु श्याम..."
+  },
+  {
+    "id": "aarti-kunj-bihari-ki",
+    "titleEn": "Aarti Kunj Bihari Ki",
+    "titleHi": "आरती कुंजबिहारी की",
+    "deity": "Krishna",
+    "duration": "04:24",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "EMO1AT1UQf0",
+      "female": "FEMR5alT7CY"
+    },
+    "lyrics": "आरती कुंजबिहारी की, श्री गिरिधर कृष्णमुरारी की..."
+  },
+  {
+    "id": "radhe-radhe-barsane-wali",
+    "titleEn": "Radhe Radhe Barsane Wali",
+    "titleHi": "राधे राधे बरसाने वाली राधे",
+    "deity": "Krishna",
+    "duration": "44:54",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "4rURry0UFB8",
+      "female": ""
+    },
+    "lyrics": "राधे राधे राधे, बरसाने वाली राधे..."
+  },
+  {
+    "id": "shiv-tandav-stotram",
+    "titleEn": "Shiv Tandav Stotram",
+    "titleHi": "शिव तांडव स्तोत्रम्",
+    "deity": "Shiva",
+    "duration": "09:14",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "S980-z1qx3g",
+      "female": ""
+    },
+    "lyrics": "जटाटवीगलज्जलप्रवाहपावितस्थले गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम्..."
+  },
+  {
+    "id": "om-namah-shivaya-dhun",
+    "titleEn": "Om Namah Shivaya Dhun",
+    "titleHi": "ॐ नमः शिवाय धुन",
+    "deity": "Shiva",
+    "duration": "06:27",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "ahyW7HFs7rc"
+    },
+    "lyrics": "ॐ नमः शिवाय, हर हर भोले नमः शिवाय..."
+  },
+  {
+    "id": "mahamrityunjaya-mantra",
+    "titleEn": "Mahamrityunjaya Mantra (108)",
+    "titleHi": "महामृत्युंजय मंत्र",
+    "deity": "Shiva",
+    "duration": "43:50",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "adyjwFgXRNY",
+      "female": "L-y1sr1qUlE"
+    },
+    "lyrics": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्..."
+  },
+  {
+    "id": "lingashtakam",
+    "titleEn": "Lingashtakam",
+    "titleHi": "लिंगाष्टकम्",
+    "deity": "Shiva",
+    "duration": "04:15",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "IlyIyfD-9lE",
+      "female": ""
+    },
+    "lyrics": "ब्रह्ममुरारिसुरार्चितलिङ्गं निर्मलभासितशोभितलिङ्गम्..."
+  },
+  {
+    "id": "rudrashtakam",
+    "titleEn": "Shri Rudrashtakam",
+    "titleHi": "श्री रुद्राष्टकम्",
+    "deity": "Shiva",
+    "duration": "05:14",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "7zhDg2OcVv0",
+      "female": "c18yv0_kN7A"
+    },
+    "lyrics": "नमामीशमीशान निर्वाणरूपं विभुं व्यापकं ब्रह्मवेदस्वरूपम्..."
+  },
+  {
+    "id": "shiv-chalisa",
+    "titleEn": "Shiv Chalisa",
+    "titleHi": "शिव चालीसा",
+    "deity": "Shiva",
+    "duration": "08:36",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "pXwP1omHOGQ",
+      "female": "890p3JBANcA"
+    },
+    "lyrics": "जय गणेश गिरिजा सुवन, मंगल मूल सुजान..."
+  },
+  {
+    "id": "om-jai-shiv-omkara",
+    "titleEn": "Om Jai Shiv Omkara (Shiv Aarti)",
+    "titleHi": "ॐ जय शिव ओंकारा",
+    "deity": "Shiva",
+    "duration": "07:01",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "ymZMV0KqOtE",
+      "female": "Yb2GMwJyGnE"
+    },
+    "lyrics": "ॐ जय शिव ओंकारा, प्रभु हर शिव ओंकारा..."
+  },
+  {
+    "id": "bhole-baba-bhajan",
+    "titleEn": "Chalo Bhole Baba Ke Dwar",
+    "titleHi": "चलो भोले बाबा के द्वार",
+    "deity": "Shiva",
+    "duration": "07:14",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "nxKKZuTTnAc",
+      "female": "Wu6ICZCfdwI"
+    },
+    "lyrics": "हर हर महादेव, शंभू काशी विश्वनाथ..."
+  },
+  {
+    "id": "mahishasura-mardini-stotram",
+    "titleEn": "Mahishasura Mardini Stotram",
+    "titleHi": "महिषासुर मर्दिनी स्तोत्रम्",
+    "deity": "Durga",
+    "duration": "15:14",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "442ewPgXHQ0"
+    },
+    "lyrics": "अयि गिरिनन्दिनि नन्दितमेदिनि विश्वविनोदिनि नन्दिनुते..."
+  },
+  {
+    "id": "durga-chalisa",
+    "titleEn": "Durga Chalisa",
+    "titleHi": "दुर्गा चालीसा",
+    "deity": "Durga",
+    "duration": "10:10",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "bQpoDpAvnYE",
+      "female": "Kmhr69Dl0rU"
+    },
+    "lyrics": "नमो नमो दुर्गे सुख करनी, नमो नमो अम्बे दुःख हरनी..."
+  },
+  {
+    "id": "jai-ambe-gauri",
+    "titleEn": "Jai Ambe Gauri (Durga Aarti)",
+    "titleHi": "जय अम्बे गौरी",
+    "deity": "Durga",
+    "duration": "07:40",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "3o4eQugO7zk",
+      "female": "-rKAOaS7Q3I"
+    },
+    "lyrics": "जय अम्बे गौरी, मैया जय श्यामा गौरी..."
+  },
+  {
+    "id": "ya-devi-sarvabhuteshu",
+    "titleEn": "Ya Devi Sarvabhuteshu",
+    "titleHi": "या देवी सर्वभूतेषु",
+    "deity": "Durga",
+    "duration": "14:31",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "hiBxKwtn08Q"
+    },
+    "lyrics": "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता..."
+  },
+  {
+    "id": "hey-mahalakshmi-maa",
+    "titleEn": "Om Jai Lakshmi Mata",
+    "titleHi": "ॐ जय लक्ष्मी माता",
+    "deity": "Durga",
+    "duration": "05:47",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "0J1aNK16sFM"
+    },
+    "lyrics": "ॐ जय लक्ष्मी माता, मैया जय लक्ष्मी माता..."
+  },
+  {
+    "id": "saraswati-vandana",
+    "titleEn": "Saraswati Vandana (Ya Kundendu)",
+    "titleHi": "सरस्वती वंदना",
+    "deity": "Durga",
+    "duration": "02:29",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "DySzqHwNCxU"
+    },
+    "lyrics": "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता..."
+  },
+  {
+    "id": "jai-ganesh-deva",
+    "titleEn": "Jai Ganesh Deva (Ganesh Aarti)",
+    "titleHi": "जय गणेश जय गणेश देवा",
+    "deity": "Ganesh",
+    "duration": "04:37",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "Yuex2EnsGiY"
+    },
+    "lyrics": "जय गणेश जय गणेश जय गणेश देवा, माता जाकी पार्वती पिता महादेवा..."
+  },
+  {
+    "id": "sukhkarta-dukhharta",
+    "titleEn": "Sukhkarta Dukhharta",
+    "titleHi": "सुखकर्ता दुःखहर्ता",
+    "deity": "Ganesh",
+    "duration": "03:59",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "wU6mQLBAiBs",
+      "female": "CX4-wd-dNp8"
+    },
+    "lyrics": "सुखकर्ता दुःखहर्ता वार्ता विघ्नाची..."
+  },
+  {
+    "id": "vakratunda-mahakaya",
+    "titleEn": "Vakratunda Mahakaya",
+    "titleHi": "वक्रतुण्ड महाकाय",
+    "deity": "Ganesh",
+    "duration": "07:39",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "kxxhO92X8ro",
+      "female": ""
+    },
+    "lyrics": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ..."
+  },
+  {
+    "id": "ganesh-chalisa",
+    "titleEn": "Shri Ganesh Chalisa",
+    "titleHi": "श्री गणेश चालीसा",
+    "deity": "Ganesh",
+    "duration": "09:08",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "uCW2oRJybgs",
+      "female": "WyHFSjN0miU"
+    },
+    "lyrics": "जय गणपति सदगुण सदन, कविवर बदन कृपाल..."
+  },
+  {
+    "id": "ganpati-atharvashirsha",
+    "titleEn": "Ganpati Atharvashirsha",
+    "titleHi": "गणपति अथर्वशीर्ष",
+    "deity": "Ganesh",
+    "duration": "09:44",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "Tssx17scqO4",
+      "female": "VpATv_6pCPE"
+    },
+    "lyrics": "ॐ नमस्ते गणपतये। त्वमेव प्रत्यक्षं तत्त्वमसि..."
+  },
+  {
+    "id": "vishnu-sahasranama",
+    "titleEn": "Vishnu Sahasranama",
+    "titleHi": "विष्णु सहस्रनाम",
+    "deity": "Vishnu",
+    "duration": "32:07",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "zKC17254flc"
+    },
+    "lyrics": "ॐ विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः..."
+  },
+  {
+    "id": "om-jai-jagdish-hare",
+    "titleEn": "Om Jai Jagdish Hare",
+    "titleHi": "ॐ जय जगदीश हरे",
+    "deity": "Vishnu",
+    "duration": "06:59",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "8bhRtllX75Q",
+      "female": "H_9JanyPGso"
+    },
+    "lyrics": "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे..."
+  },
+  {
+    "id": "om-namo-bhagavate-vasudevaya",
+    "titleEn": "Om Namo Bhagavate Vasudevaya",
+    "titleHi": "ॐ नमो भगवते वासुदेवाय",
+    "deity": "Vishnu",
+    "duration": "01:33:09",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "sKSGqeJ8U4Y",
+      "female": ""
+    },
+    "lyrics": "ॐ नमो भगवते वासुदेवाय..."
+  },
+  {
+    "id": "shriman-narayan-dhun",
+    "titleEn": "Shriman Narayan Narayan Hari Hari",
+    "titleHi": "श्रीमन नारायण नारायण हरि हरि",
+    "deity": "Vishnu",
+    "duration": "19:25",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "MuVrsDfgwI0",
+      "female": ""
+    },
+    "lyrics": "श्रीमन नारायण नारायण हरि हरि, भज मन नारायण नारायण हरि हरि..."
+  },
+  {
+    "id": "gayatri-mantra-108",
+    "titleEn": "Gayatri Mantra (108 Times)",
+    "titleHi": "गायत्री मंत्र",
+    "deity": "Mantra",
+    "duration": "25:18",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "nwRoHC83wx0"
+    },
+    "lyrics": "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्..."
+  },
+  {
+    "id": "om-chanting-432hz",
+    "titleEn": "Om Chanting (Peaceful Meditation)",
+    "titleHi": "ॐ उच्चारण",
+    "deity": "Mantra",
+    "duration": "30:55",
+    "defaultVoice": "male",
+    "sources": {
+      "male": "ijfLsKg8jFY",
+      "female": ""
+    },
+    "lyrics": "ॐ..."
+  },
+  {
+    "id": "shanti-mantra",
+    "titleEn": "Shanti Mantra (Asato Ma Sadgamaya)",
+    "titleHi": "शांति मंत्र",
+    "deity": "Mantra",
+    "duration": "06:23",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "Vwyo62x9yC4"
+    },
+    "lyrics": "ॐ असतो मा सद्गमय तमसो मा ज्योतिर्गमय मृत्योर्मा अमृतं गमय..."
+  },
+  {
+    "id": "surya-gayatri-mantra",
+    "titleEn": "Surya Gayatri Mantra",
+    "titleHi": "सूर्य गायत्री मंत्र",
+    "deity": "Mantra",
+    "duration": "25:05",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "pdNi9KGoY0U"
+    },
+    "lyrics": "ॐ भास्कराय विद्महे दिवाकराय धीमहि तन्नो सूर्यः प्रचोदयात्..."
+  },
+  {
+    "id": "guru-stotra",
+    "titleEn": "Guru Stotram (Gurur Brahma)",
+    "titleHi": "गुरु स्तोत्रम्",
+    "deity": "Mantra",
+    "duration": "01:22",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "25YCfRo2b3E"
+    },
+    "lyrics": "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः..."
+  },
+  {
+    "id": "shri-surya-aarti",
+    "titleEn": "Om Jai Suryadev (Morning Aarti)",
+    "titleHi": "ॐ जय सूर्यदेव आरती",
+    "deity": "Aarti",
+    "duration": "05:34",
+    "defaultVoice": "female",
+    "sources": {
+      "male": "",
+      "female": "F9uURnkc8iA"
+    },
+    "lyrics": "ॐ जय सूर्य भगवान, जय हो दिनकर भगवान..."
+  }
+]

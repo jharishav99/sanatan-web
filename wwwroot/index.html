@@ -170,6 +170,162 @@
       animation: petalFall 3s linear forwards;
     }
 
+    .mandir-photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at center, #FDE68A 0%, #78350F 55%, #291005 100%);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+    }
+    .mandir-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+    .mandir-photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FEF3C7;
+      background: radial-gradient(circle at center, #B45309 0%, #451A03 72%);
+    }
+
+    .flower-rain-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+    .flower-rain-petal {
+      position: absolute;
+      top: -60px;
+      left: var(--flower-x);
+      font-size: var(--flower-size);
+      line-height: 1;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.18));
+      animation: flowerRainFall var(--flower-duration) linear var(--flower-delay) forwards;
+    }
+    @keyframes flowerRainFall {
+      0% { top: -60px; transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      8% { opacity: 1; }
+      50% { top: var(--flower-fall-mid); transform: translate3d(var(--flower-sway), 0, 0) rotate(var(--flower-half-rotation)); }
+      100% { top: calc(var(--flower-fall-distance) + 90px); transform: translate3d(var(--flower-sway-end), 0, 0) rotate(var(--flower-rotation)); opacity: 0.2; }
+    }
+
+    .aarti-orbit {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      visibility: visible;
+      overflow: visible;
+      z-index: 70;
+      pointer-events: none;
+      transform-origin: center;
+      animation: aartiOrbit 6s linear infinite;
+      will-change: transform;
+    }
+    .aarti-thali {
+      --aarti-radius: clamp(55px, 10vw, 190px);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 150px;
+      height: 150px;
+      margin-left: calc(-75px + var(--aarti-radius));
+      margin-top: -75px;
+      animation: aartiThaliCounter 6s linear infinite;
+    }
+    .aarti-plate {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FEF3C7, #F59E0B 38%, #92400E 72%, #451A03);
+      border: 4px solid #FDE68A;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.45);
+    }
+    .aarti-diya {
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      width: 28px;
+      height: 18px;
+      transform: translate(-50%, -50%);
+      border-radius: 50% 50% 42% 42%;
+      background: #B45309;
+    }
+    .aarti-diya::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      width: 12px;
+      height: 24px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(#FEF3C7 0 28%, #F59E0B 45%, #DC2626 100%);
+      animation: flicker 1.2s ease-in-out infinite;
+    }
+    .aarti-flower { position: absolute; font-size: 20px; line-height: 1; }
+    .aarti-flower-one { left: 22px; top: 48px; }
+    .aarti-flower-two { right: 22px; top: 54px; }
+    .aarti-laddoo {
+      position: absolute;
+      left: 30px;
+      bottom: 26px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FDE68A, #F59E0B 58%, #B45309);
+      box-shadow: 20px 4px 0 #F59E0B, 10px -10px 0 #FBBF24;
+    }
+    .aarti-tika {
+      position: absolute;
+      right: 28px;
+      bottom: 31px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #DC2626;
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.25);
+    }
+    .aarti-incense {
+      position: absolute;
+      left: 55px;
+      top: 16px;
+      width: 3px;
+      height: 40px;
+      background: #78350F;
+      transform: rotate(-12deg);
+    }
+    .aarti-smoke {
+      position: absolute;
+      left: -5px;
+      top: -24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      animation: floatUp 3s ease-out infinite;
+    }
+    @keyframes aartiOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes aartiThaliCounter {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
     @keyframes breathPulse {
       0%, 100% { transform: scale(0.82); opacity: 0.75; }
       50% { transform: scale(1.18); opacity: 1; }
@@ -285,8 +441,8 @@
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-4">
-      <button onclick="audioEngine.playBell()" class="px-8 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-xl shadow-lg">🔔 Ring Ghanti</button>
-      <button onclick="audioEngine.playShankh()" class="px-7 py-4 rounded-2xl bg-amber-700/80 hover:bg-amber-600 text-white font-bold text-lg border border-amber-300/40">🐚 Blow Shankh</button>
+      <button onclick="playMandirSound('bell')" class="px-8 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-xl shadow-lg">🔔 Ring Ghanti</button>
+      <button onclick="playMandirSound('shankh')" class="px-7 py-4 rounded-2xl bg-amber-700/80 hover:bg-amber-600 text-white font-bold text-lg border border-amber-300/40">🐚 Blow Shankh</button>
       <button onclick="toggleOmDrone()" class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-amber-200 font-semibold text-lg border border-amber-300/30">ॐ Om Ambience</button>
     </div>
   </div>
@@ -432,7 +588,7 @@
         mandirTitle: "Digital Mandir & Aarti",
         mandirSub: "Ring the ghanti, blow the shankh, offer flowers & perform Aarti.",
         bhajansTitle: "Bhajan Sagar & Sleep Sounds",
-        bhajansSub: "Synthesized tanpura/Om tones & optional device voice synthesis.",
+        bhajansSub: "Official YouTube devotional music with optional male/female voices.",
         panchangTitle: "Hindu Panchang & Festivals",
         dailyPathTitle: "Daily Nitya Path",
         profileTitle: "Personal Profile & Private Journal",
@@ -465,7 +621,7 @@
         mandirTitle: "डिजिटल मंदिर और आरती",
         mandirSub: "घंटी बजाएँ, शंख फूँकें, फूल चढ़ाएँ और आरती करें।",
         bhajansTitle: "भजन सागर और स्लीप साउंड्स",
-        bhajansSub: "सिंथेसाइज़्ड तानपुरा/ॐ स्वर और डिवाइस आवाज़।",
+        bhajansSub: "ऑफिशियल यूट्यूब भजन, पुरुष या महिला स्वर के साथ।",
         panchangTitle: "हिंदू पंचांग और त्योहार",
         dailyPathTitle: "नित्य दैनिक पाठ",
         profileTitle: "व्यक्तिगत प्रोफ़ाइल और निजी जर्नल",
@@ -498,7 +654,7 @@
         mandirTitle: "डिजिटल मन्दिर र आरती",
         mandirSub: "घण्टी बजाउनुहोस्, शंख फूँक्नुहोस्, फूल अर्पण गर्नुहोस् र आरती गर्नुहोस्।",
         bhajansTitle: "भजन सागर र स्लीप साउन्ड",
-        bhajansSub: "सिंथेसाइज़्ड तानपुरा/ॐ स्वर र उपकरण आवाज।",
+        bhajansSub: "आधिकारिक युट्यूब भजन, पुरुष वा महिला स्वरसँग।",
         panchangTitle: "हिन्दू पञ्चाङ्ग र पर्व",
         dailyPathTitle: "दैनिक नित्य पाठ",
         profileTitle: "व्यक्तिगत प्रोफाइल र निजी जर्नल",
@@ -579,9 +735,21 @@
       jaapSpeed: 1,
       selectedDeity: "ram",
       mandirFullscreen: false,
+      mandirAartiActive: false,
       currentTrackIdx: 0,
       isPlaying: false,
       repeatMode: false,
+      bhajanFilter: "All",
+      bhajanSearch: "",
+      bhajanVoice: "male",
+      bhajanLyricsOpen: false,
+      bhajanCatalogLoaded: false,
+      bhajanCatalogError: "",
+      ytApiReady: false,
+      ytPlayer: null,
+      ytPlayerSource: "",
+      ytPlayerReady: false,
+      ytApiError: "",
       omActive: false,
       sleepTimerRemaining: 0,
       sleepTimerInterval: null,
@@ -660,18 +828,7 @@
       { id: "saraswati", name: "Maa Saraswati", mantra: "॥ ॐ ऐं सरस्वत्यै नमः ॥", color: "#0D9488", emoji: "🪕" }
     ];
 
-    const BHAJAN_LIBRARY = [
-      { id: "b1", title: "Hanuman Chalisa", cat: "Hanuman", deity: "Hanuman", duration: "09:40", droneFreq: 146.83, text: "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि। बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥" },
-      { id: "b2", title: "Shri Ram Stuti", cat: "Ram", deity: "Shri Ram", duration: "04:15", droneFreq: 136.1, text: "श्री रामचन्द्र कृपालु भजु मन, हरण भवभय दारुणम्।" },
-      { id: "b3", title: "Gayatri Mantra (108 Chants)", cat: "Mantra", deity: "Savitr", duration: "08:30", droneFreq: 136.1, text: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्॥" },
-      { id: "b4", title: "Mahamrityunjaya Mantra", cat: "Shiv", deity: "Lord Shiva", duration: "06:50", droneFreq: 130.81, text: "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥" },
-      { id: "b5", title: "Achyutam Keshavam", cat: "Krishna", deity: "Krishna", duration: "05:20", droneFreq: 164.81, text: "अच्युतं केशवं कृष्ण दामोदरं, राम नारायणं जानकी वल्लभम्।" },
-      { id: "b6", title: "Hare Krishna Mahamantra", cat: "Krishna", deity: "Radha Krishna", duration: "10:00", droneFreq: 146.83, text: "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे। हरे राम हरे राम राम राम हरे हरे॥" },
-      { id: "b7", title: "Shiv Tandav Stotram", cat: "Shiv", deity: "Lord Shiva", duration: "07:10", droneFreq: 123.47, text: "जटाटवीगलज्जलप्रवाहपावितस्थले गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम्॥" },
-      { id: "b8", title: "Om Jai Jagdish Hare", cat: "Aarti", deity: "Vishnu", duration: "05:45", droneFreq: 155.56, text: "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे। भक्त जनों के संकट, क्षण में दूर करे॥" },
-      { id: "b9", title: "Ram Raksha Stotra (Opening)", cat: "Ram", deity: "Shri Ram", duration: "06:00", droneFreq: 136.1, text: "चरितं रघुनाथस्य शतकोटिप्रविस्तरम्। एकैकमक्षरं पुंसां महापातकनाशनम्॥" },
-      { id: "b10", title: "Ya Devi Sarvabhuteshu", cat: "Mata Rani", deity: "Maa Durga", duration: "04:40", droneFreq: 138.59, text: "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥" }
-    ];
+    let BHAJAN_LIBRARY = [];
 
     const LOCATIONS = {
       janakpur: { name: "Janakpur", sunrise: "06:12", sunset: "17:48", rahu: "10:30 – 12:00", note: "Panchang times are a practical local estimate. Confirm exact tithi and muhurta with your local priest." },
@@ -1099,8 +1256,8 @@
       const box = document.getElementById("u-search-results");
       const items = [];
       BHAJAN_LIBRARY.forEach((b, i) => {
-        if (!query || b.title.toLowerCase().includes(query) || b.deity.toLowerCase().includes(query))
-          items.push(`<button onclick="closeModal(); navigate('bhajans'); playTrack(${i})" class="w-full text-left p-3 rounded-xl card-soft hover:opacity-80">🎵 <b>${b.title}</b> <span class="opacity-70">• Bhajan</span></button>`);
+        if (!query || b.titleEn.toLowerCase().includes(query) || b.titleHi.toLowerCase().includes(query) || b.deity.toLowerCase().includes(query))
+          items.push(`<button onclick="closeModal(); navigate('bhajans'); playTrack(${i})" class="w-full text-left p-3 rounded-xl card-soft hover:opacity-80">🎵 <b>${b.titleEn}</b> <span class="opacity-70">• Bhajan</span></button>`);
       });
       DEITIES.forEach(d => {
         if (!query || d.name.toLowerCase().includes(query))
@@ -1134,39 +1291,207 @@
     /* =====================================================================
        7. AUDIO PLAYER (Bhajan Sagar + Mini Player)
        ===================================================================== */
+    async function loadBhajanCatalog() {
+      STATE.bhajanCatalogLoaded = false;
+      STATE.bhajanCatalogError = "";
+      try {
+        const response = await fetch("/data/bhajans.json", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
+        const catalog = await response.json();
+        if (!Array.isArray(catalog)) throw new Error("Catalog is not an array");
+        BHAJAN_LIBRARY = catalog;
+        STATE.bhajanCatalogLoaded = true;
+        if (STATE.currentView === "bhajans") renderView();
+      } catch (error) {
+        BHAJAN_LIBRARY = [];
+        STATE.bhajanCatalogLoaded = true;
+        STATE.bhajanCatalogError = "The bhajan catalog could not be loaded. Please refresh and try again.";
+        console.error("Bhajan catalog load failed:", error);
+        if (STATE.currentView === "bhajans") renderView();
+      }
+    }
+
+    function loadYouTubeApi() {
+      if (STATE.ytApiReady || (window.YT && window.YT.Player)) {
+        STATE.ytApiReady = true;
+        initializeBhajanPlayer();
+        return;
+      }
+      if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) return;
+
+      window.onYouTubeIframeAPIReady = () => {
+        STATE.ytApiReady = true;
+        STATE.ytApiError = "";
+        initializeBhajanPlayer();
+      };
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.onerror = () => {
+        STATE.ytApiError = "YouTube Player could not be loaded. Check your connection.";
+        updateBhajanPlayerPanel();
+      };
+      document.head.appendChild(script);
+    }
+
+    function isPlayableYouTubeId(value) {
+      return typeof value === "string" && /^[A-Za-z0-9_-]{11}$/.test(value.trim());
+    }
+
+    function getBhajanSource(track, voice = STATE.bhajanVoice) {
+      return track?.sources?.[voice] || "";
+    }
+
+    function getCurrentBhajan() {
+      return BHAJAN_LIBRARY[STATE.currentTrackIdx] || null;
+    }
+
+    function initializeBhajanPlayer() {
+      if (!STATE.ytApiReady || !window.YT?.Player) return;
+      ensureBhajanPlayer();
+    }
+
+    function ensureBhajanPlayer() {
+      const host = document.getElementById("youtube-player-host");
+      const track = getCurrentBhajan();
+      if (!host || !track) return;
+      const source = getBhajanSource(track);
+      if (!isPlayableYouTubeId(source)) {
+        if (STATE.ytPlayer) {
+          STATE.ytPlayer.destroy();
+          STATE.ytPlayer = null;
+        }
+        STATE.ytPlayerSource = "";
+        STATE.ytPlayerReady = false;
+        host.innerHTML = `<div class="h-full min-h-32 flex items-center justify-center text-center px-4 text-sm font-semibold" style="color: var(--text-muted);">YouTube ID coming soon</div>`;
+        return;
+      }
+      if (!STATE.ytApiReady) {
+        host.innerHTML = `<div id="youtube-player"></div>`;
+        return;
+      }
+      if (STATE.ytPlayer && STATE.ytPlayerSource === source) return;
+      if (STATE.ytPlayer) {
+        if (!STATE.ytPlayerReady) {
+          STATE.ytPlayer.destroy();
+          STATE.ytPlayer = null;
+          STATE.ytPlayerSource = "";
+          host.innerHTML = `<div id="youtube-player"></div>`;
+        } else {
+          STATE.ytPlayerSource = source;
+          STATE.ytPlayer.loadVideoById(source);
+          if (STATE.isPlaying) STATE.ytPlayer.playVideo();
+          return;
+        }
+      }
+      if (!STATE.ytPlayer) {
+        host.innerHTML = `<div id="youtube-player"></div>`;
+        STATE.ytPlayerSource = source;
+        STATE.ytPlayerReady = false;
+        STATE.ytPlayer = new window.YT.Player("youtube-player", {
+          height: "180",
+          width: "320",
+          videoId: source,
+          playerVars: {
+            autoplay: STATE.isPlaying ? 1 : 0,
+            controls: 1,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1
+          },
+          events: {
+            onReady: (event) => {
+              STATE.ytPlayerReady = true;
+              if (STATE.isPlaying) event.target.playVideo();
+              updateBhajanPlayerPanel();
+            },
+            onStateChange: (event) => {
+              if (event.data === window.YT.PlayerState.PLAYING) {
+                STATE.isPlaying = true;
+                updateMiniPlayer();
+              } else if (event.data === window.YT.PlayerState.PAUSED) {
+                STATE.isPlaying = false;
+                updateMiniPlayer();
+              } else if (event.data === window.YT.PlayerState.ENDED) {
+                if (STATE.repeatMode) {
+                  STATE.ytPlayer.seekTo(0, true);
+                  STATE.ytPlayer.playVideo();
+                } else {
+                  nextTrack();
+                }
+              }
+            },
+            onError: () => {
+              STATE.ytApiError = "This YouTube video is unavailable.";
+              updateBhajanPlayerPanel();
+            }
+          }
+        });
+      }
+    }
+
     function playTrack(idx) {
+      if (!BHAJAN_LIBRARY.length) return;
       STATE.currentTrackIdx = (idx + BHAJAN_LIBRARY.length) % BHAJAN_LIBRARY.length;
       const track = BHAJAN_LIBRARY[STATE.currentTrackIdx];
       STATE.isPlaying = true;
-      audioEngine.startDrone(track.droneFreq || 136.1);
-      updateMiniPlayer();
-      showToast(`Playing ambient tone for ${track.title}`);
-    }
-    function togglePlayCurrent() {
-      STATE.isPlaying = !STATE.isPlaying;
-      if (STATE.isPlaying) {
-        const track = BHAJAN_LIBRARY[STATE.currentTrackIdx];
-        audioEngine.startDrone(track.droneFreq || 136.1);
-      } else {
-        audioEngine.stopDrone();
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      STATE.bhajanVoice = track.defaultVoice === "female" ? "female" : "male";
+      if (!getBhajanSource(track, STATE.bhajanVoice)) {
+        STATE.bhajanVoice = STATE.bhajanVoice === "male" ? "female" : "male";
       }
-      updateMiniPlayer();
-    }
-    function nextTrack() { playTrack(STATE.currentTrackIdx + 1); }
-    function prevTrack() { playTrack(STATE.currentTrackIdx - 1); }
-    function closeMiniPlayer() {
-      STATE.isPlaying = false;
       audioEngine.stopDrone();
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      document.getElementById("mini-player").classList.add("hidden");
+      ensureBhajanPlayer();
+      if (STATE.ytPlayerReady && STATE.ytPlayer && STATE.ytPlayerSource === getBhajanSource(track)) {
+        STATE.ytPlayer.loadVideoById(getBhajanSource(track));
+        STATE.ytPlayer.playVideo();
+      }
+      updateMiniPlayer();
+      updateBhajanPlayerPanel();
     }
+
+    function togglePlayCurrent() {
+      const track = getCurrentBhajan();
+      if (!track) return;
+      const source = getBhajanSource(track);
+      if (!isPlayableYouTubeId(source)) {
+        STATE.ytApiError = "YouTube ID coming soon";
+        updateBhajanPlayerPanel();
+        return;
+      }
+      ensureBhajanPlayer();
+      if (!STATE.ytPlayerReady) {
+        STATE.isPlaying = true;
+        updateBhajanPlayerPanel();
+        return;
+      }
+      STATE.isPlaying = !STATE.isPlaying;
+      if (STATE.isPlaying) {
+        STATE.ytPlayer.playVideo();
+      } else {
+        STATE.ytPlayer.pauseVideo();
+      }
+      updateMiniPlayer();
+      updateBhajanPlayerPanel();
+    }
+
+    function nextTrack() { playTrack(STATE.currentTrackIdx + 1); }
+    function prevTrack() { playTrack(STATE.currentTrackIdx - 1); }
+
+    function closeMiniPlayer() {
+      STATE.isPlaying = false;
+      if (STATE.ytPlayer) STATE.ytPlayer.pauseVideo();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("mini-player").classList.add("hidden");
+      updateBhajanPlayerPanel();
+    }
+
     function updateMiniPlayer() {
       const mp = document.getElementById("mini-player");
-      const track = BHAJAN_LIBRARY[STATE.currentTrackIdx];
+      const track = getCurrentBhajan();
+      if (!mp || !track) return;
       mp.classList.remove("hidden");
-      document.getElementById("mp-title").textContent = track.title;
-      document.getElementById("mp-subtitle").textContent = `${track.deity} • Synthesized Tanpura / Optional TTS`;
+      document.getElementById("mp-title").textContent = track.titleEn;
+      document.getElementById("mp-subtitle").textContent = `${track.deity} • ${track.duration}`;
       document.getElementById("mp-play-btn").textContent = STATE.isPlaying ? "⏸" : "▶";
     }
 
@@ -1189,6 +1514,7 @@
       applyPreferences();
       if (STATE.currentView === "home") startHomeClock();
       else clearInterval(window._homeClockTimer);
+      if (STATE.currentView === "bhajans") initBhajanView();
     }
 
     function startHomeClock() {
@@ -1597,13 +1923,40 @@
         renderView();
         return;
       }
-      const phrase = STATE.activeJaapMantra === "omnamah" ? "ॐ नमः शिवाय" : "सीता राम";
       const intervalMs = Math.max(700, Math.round(1800 / STATE.jaapSpeed));
       STATE.jaapAutoTimer = setInterval(() => {
         incrementJaap();
-        speakText(phrase, "hi-IN", Math.min(1.4, STATE.jaapSpeed * 0.95));
+        playJaapAudio(STATE.activeJaapMantra);
       }, intervalMs);
       renderView();
+    }
+
+    function playJaapAudio(mode) {
+      const isShiva = mode === "omnamah";
+      const src = isShiva ? "/audio/om-namah-shivaya.mp3" : "/audio/sita-ram.mp3";
+      const cacheKey = isShiva ? "_jaapOmAudio" : "_jaapSitaRamAudio";
+      let audio = window[cacheKey];
+      if (!audio) {
+        audio = new Audio(src);
+        audio.preload = "auto";
+        audio.volume = 0.9;
+        window[cacheKey] = audio;
+      }
+      try {
+        audio.currentTime = 0;
+      } catch {
+        // Playback will seek once metadata is available.
+      }
+      const fallback = () => {
+        const phrase = isShiva ? "ॐ नमः शिवाय" : "सीता राम";
+        speakText(phrase, "hi-IN", Math.min(1.4, STATE.jaapSpeed * 0.95));
+      };
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") playPromise.catch(fallback);
+      } catch {
+        fallback();
+      }
     }
 
     /* --- 8.4 DIGITAL MANDIR & AARTI (Full Screen Capable) --- */
@@ -1612,8 +1965,93 @@
       renderView();
     }
 
+    function renderMandirPhoto(fullMode = false) {
+      const frameStyle = fullMode
+        ? "width:min(78vw,760px); height:min(58vh,520px); max-width:100%;"
+        : "width:100%; max-width:680px; aspect-ratio:4 / 3;";
+      return `
+        <div class="mandir-photo-frame" style="${frameStyle}">
+          <img src="/images/mandir-deity.jpg" alt="My chosen deity photo" loading="eager"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')" />
+          <div class="mandir-photo-fallback hidden">
+            <div class="text-6xl sm:text-7xl mb-3">ॐ</div>
+            <div class="font-semibold text-sm sm:text-base">My Mandir Photo</div>
+            <div class="text-xs opacity-80 mt-1">Add /images/mandir-deity.jpg</div>
+          </div>
+          ${renderMandirAartiThali()}
+        </div>
+      `;
+    }
+
+    function renderMandirAartiThali() {
+      return `
+        <div id="mandir-aarti-thali" class="aarti-orbit ${STATE.mandirAartiActive ? "" : "hidden"}" aria-hidden="${STATE.mandirAartiActive ? "false" : "true"}">
+          <div class="aarti-thali">
+            <div class="aarti-plate"></div>
+            <div class="aarti-diya"></div>
+            <div class="aarti-flower aarti-flower-one">🌸</div>
+            <div class="aarti-flower aarti-flower-two">🌺</div>
+            <div class="aarti-laddoo"></div>
+            <div class="aarti-tika"></div>
+            <div class="aarti-incense">
+              <div class="aarti-smoke"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAartiThali() {
+      STATE.mandirAartiActive = !STATE.mandirAartiActive;
+      const thali = document.getElementById("mandir-aarti-thali");
+      if (thali) {
+        thali.classList.toggle("hidden", !STATE.mandirAartiActive);
+        thali.setAttribute("aria-hidden", String(!STATE.mandirAartiActive));
+        thali.style.display = STATE.mandirAartiActive ? "block" : "none";
+        thali.style.visibility = STATE.mandirAartiActive ? "visible" : "hidden";
+        thali.style.opacity = STATE.mandirAartiActive ? "1" : "0";
+      }
+      if (STATE.mandirAartiActive) {
+        logAarti();
+        showToast("🪔 Aarti thali is circling the deity.");
+      } else {
+        showToast("Aarti thali stopped.");
+      }
+    }
+
+    function playMandirSound(kind) {
+      const isBell = kind === "bell";
+      const src = isBell ? "/audio/bell.mp3" : "/audio/shankh.mp3";
+      const fallback = isBell ? () => audioEngine.playBell() : () => audioEngine.playShankh();
+      const cacheKey = isBell ? "_mandirBellAudio" : "_mandirShankhAudio";
+      let audio = window[cacheKey];
+      if (!audio) {
+        audio = new Audio(src);
+        audio.preload = "auto";
+        audio.volume = 0.85;
+        window[cacheKey] = audio;
+      }
+      let fallbackTriggered = false;
+      const runFallback = () => {
+        if (fallbackTriggered) return;
+        fallbackTriggered = true;
+        fallback();
+      };
+      audio.addEventListener("error", runFallback, { once: true });
+      try {
+        audio.currentTime = 0;
+      } catch {
+        // The browser may not have metadata yet; play() will still seek once loaded.
+      }
+      try {
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") playPromise.catch(runFallback);
+      } catch {
+        runFallback();
+      }
+    }
+
     function renderMandir() {
-      const d = DEITIES.find(x => x.id === STATE.selectedDeity) || DEITIES[0];
       const mandirTodos = readMandirTodos();
       if (STATE.mandirFullscreen) {
         return `
@@ -1621,34 +2059,20 @@
             <div class="w-full flex items-center justify-between z-10">
               <div class="text-left">
                 <p class="text-xs uppercase tracking-widest text-amber-300/80">Virtual Garbhagriha • Full Screen</p>
-                <h2 class="font-serif-title text-2xl sm:text-3xl text-amber-200 font-bold">${d.emoji} ${d.name}</h2>
               </div>
               <button onclick="toggleMandirFullscreen(false)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-amber-100 font-semibold text-sm border border-amber-300/40">✕ Exit Full Screen</button>
             </div>
 
-            <div class="flex flex-col items-center text-center my-auto z-10">
-              <p class="font-temple text-3xl sm:text-5xl text-amber-300 mb-6">${d.mantra}</p>
-              <div class="relative w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center">
-                <div class="absolute inset-0 rounded-full bg-amber-500/25 blur-3xl"></div>
-                <div class="smoke-puff absolute top-2 left-10 w-3 h-3 rounded-full bg-white/30"></div>
-                <div class="smoke-puff absolute top-6 left-12 w-2.5 h-2.5 rounded-full bg-white/25" style="animation-delay:1.1s"></div>
-                <svg viewBox="0 0 200 200" class="w-48 h-48 sm:w-60 sm:h-60 relative z-10">
-                  <ellipse cx="100" cy="145" rx="68" ry="20" fill="#92400E" />
-                  <path d="M35 140 Q100 185 165 140 Q145 128 100 128 Q55 128 35 140Z" fill="#D97706" />
-                  <ellipse cx="100" cy="138" rx="52" ry="12" fill="#78350F" />
-                  <g class="diya-flame">
-                    <path d="M100 45 C128 85 128 118 100 135 C72 118 72 85 100 45Z" fill="#F59E0B" />
-                    <path d="M100 68 C116 95 116 116 100 130 C84 116 84 95 100 68Z" fill="#FEF08A" />
-                  </g>
-                </svg>
-              </div>
+            <div class="relative flex flex-col items-center justify-center text-center my-auto z-10">
+              ${renderMandirPhoto(true)}
+              <div class="absolute inset-0 rounded-full bg-amber-500/20 blur-3xl -z-10"></div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 z-10 pb-2">
-              <button onclick="audioEngine.playBell(); logAarti();" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-base shadow-xl">🔔 Ring Ghanti</button>
-              <button onclick="audioEngine.playShankh()" class="px-6 py-3.5 rounded-2xl bg-amber-700/85 hover:bg-amber-600 text-white font-bold text-base border border-amber-300/40">🐚 Blow Shankh</button>
-              <button onclick="showerFlowers()" class="px-6 py-3.5 rounded-2xl bg-rose-600/85 hover:bg-rose-500 text-white font-bold text-base">🌺 Pushpa Varsha</button>
-              <button onclick="toggleOmDrone()" class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-amber-200 font-semibold text-base border border-amber-300/30">ॐ Aarti Ambience</button>
+              <button onclick="playMandirSound('bell')" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-base shadow-xl">🔔 Digital Bell</button>
+              <button onclick="toggleAartiThali()" class="px-6 py-3.5 rounded-2xl bg-rose-600/85 hover:bg-rose-500 text-white font-bold text-base">🪔 Do Aarti</button>
+              <button onclick="playMandirSound('shankh')" class="px-6 py-3.5 rounded-2xl bg-amber-700/85 hover:bg-amber-600 text-white font-bold text-base border border-amber-300/40">🐚 Shankh</button>
+              <button onclick="showerFlowers()" class="px-6 py-3.5 rounded-2xl bg-pink-600/85 hover:bg-pink-500 text-white font-bold text-base">🌺 Ful / Flowers</button>
             </div>
           </div>
         `;
@@ -1672,48 +2096,22 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="font-serif-title text-xl font-bold">Small-Screen Digital Mandir</h2>
-                <p class="text-xs" style="color: var(--text-muted);">Choose a deity and perform the daily rituals.</p>
+                <p class="text-xs" style="color: var(--text-muted);">Your sacred photo and daily rituals.</p>
               </div>
               <button onclick="toggleMandirFullscreen(true)" class="btn-primary px-4 py-2.5 text-sm font-semibold">⛶ Enter Full Mode</button>
             </div>
 
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-              ${DEITIES.map(deity => `
-                <button onclick="STATE.selectedDeity='${deity.id}'; renderView();" class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap border ${STATE.selectedDeity === deity.id ? "btn-primary border-transparent" : "btn-outline"}">
-                  ${deity.emoji} ${deity.name}
-                </button>
-              `).join("")}
-            </div>
-
             <div id="mandir-stage" class="relative overflow-hidden rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center text-white shadow-2xl" style="background: radial-gradient(circle at top, #5C280E 0%, #2B1206 60%, #140802 100%); border: 2px solid #D97706;">
               <p class="text-xs uppercase tracking-widest text-amber-300/80">Virtual Garbhagriha</p>
-              <h2 class="font-serif-title text-2xl sm:text-3xl text-amber-200 font-bold">${d.emoji} ${d.name}</h2>
-              <p class="font-temple text-lg sm:text-xl text-amber-300 mt-2 mb-4">${d.mantra}</p>
-
-              <div class="relative w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center mb-4">
-                <div class="absolute inset-0 rounded-full bg-amber-500/20 blur-2xl"></div>
-                <div class="smoke-puff absolute top-2 left-8 w-3 h-3 rounded-full bg-white/30"></div>
-                <div class="smoke-puff absolute top-5 left-10 w-2.5 h-2.5 rounded-full bg-white/25" style="animation-delay:1.1s"></div>
-                <svg viewBox="0 0 200 200" class="w-36 h-36 sm:w-44 sm:h-44 relative z-10">
-                  <ellipse cx="100" cy="145" rx="68" ry="20" fill="#92400E" />
-                  <path d="M35 140 Q100 185 165 140 Q145 128 100 128 Q55 128 35 140Z" fill="#D97706" />
-                  <ellipse cx="100" cy="138" rx="52" ry="12" fill="#78350F" />
-                  <g class="diya-flame">
-                    <path d="M100 45 C128 85 128 118 100 135 C72 118 72 85 100 45Z" fill="#F59E0B" />
-                    <path d="M100 68 C116 95 116 116 100 130 C84 116 84 95 100 68Z" fill="#FEF08A" />
-                  </g>
-                </svg>
+              <div class="relative w-full flex items-center justify-center my-4">
+                ${renderMandirPhoto(false)}
               </div>
 
               <div class="flex flex-wrap items-center justify-center gap-2 z-10">
-                <button onclick="audioEngine.playBell()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-sm">🔔 Digital Bell</button>
-                <button onclick="audioEngine.playBell(); logAarti();" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">🪔 Do Aarti</button>
-                <button onclick="audioEngine.playShankh()" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-sm">🐚 Shankh</button>
-                <button onclick="performMandirRitual('Deep')" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-sm">🪔 Deep</button>
-                <button onclick="performMandirRitual('Agarbatti')" class="px-4 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-600 text-white font-semibold text-sm">🪵 Agarbatti</button>
-                <button onclick="performMandirRitual('Tika')" class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-semibold text-sm">🔴 Tika</button>
+                <button onclick="playMandirSound('bell')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-amber-950 font-bold text-sm">🔔 Digital Bell</button>
+                <button onclick="toggleAartiThali()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm">🪔 Do Aarti</button>
+                <button onclick="playMandirSound('shankh')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-sm">🐚 Shankh</button>
                 <button onclick="showerFlowers()" class="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-semibold text-sm">🌺 Ful / Flowers</button>
-                <button onclick="performMandirRitual('Mala')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm">📿 Mala</button>
               </div>
             </div>
           </div>
@@ -1725,7 +2123,7 @@
               ${[
                 "Cleanse hands & take a calm breath",
                 "Light the Deep & offer Agarbatti",
-                "Offer Tika, Ful / Flowers & Mala",
+                "Offer Ful / Flowers & Mala",
                 "Ring the Digital Bell & perform Aarti",
                 "Offer simple prasad with gratitude",
                 "Close with a silent prayer for all beings"
@@ -2019,7 +2417,7 @@
     function logAarti() {
       getProfile().aartiCount++;
       saveState();
-      showToast("🪔 Bell rung — Aarti blessing recorded!");
+      showToast("🪔 Aarti blessing recorded!");
     }
 
     function performMandirRitual(ritual) {
@@ -2044,45 +2442,252 @@
     }
 
     function showerFlowers() {
-      const stage = document.getElementById("mandir-stage");
-      if (!stage) return;
-      const flowers = ["🌺", "🌼", "🌸", "🪷", "🌹"];
-      for (let i = 0; i < 18; i++) {
+      document.querySelectorAll(".flower-rain-overlay").forEach(el => el.remove());
+      const photoFrame = document.querySelector(".mandir-photo-frame");
+      const overlay = document.createElement("div");
+      overlay.className = "flower-rain-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.style.display = "block";
+      overlay.style.visibility = "visible";
+      overlay.style.opacity = "1";
+      if (!photoFrame) overlay.style.position = "fixed";
+      const flowers = ["🌸", "🌺", "🌼", "🌹", "🏵️", "🌷"];
+      for (let i = 0; i < 42; i++) {
         const el = document.createElement("div");
-        el.className = "petal text-2xl";
+        el.className = "flower-rain-petal";
         el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-        el.style.left = Math.random() * 94 + "%";
-        el.style.animationDelay = Math.random() * 1.1 + "s";
-        stage.appendChild(el);
-        setTimeout(() => el.remove(), 4200);
+        const sway = Math.round((Math.random() - 0.5) * 220);
+        el.style.setProperty("--flower-x", `${Math.random() * 100}%`);
+        el.style.setProperty("--flower-size", `${18 + Math.random() * 18}px`);
+        el.style.setProperty("--flower-duration", `${4.2 + Math.random() * 2.2}s`);
+        el.style.setProperty("--flower-delay", `${Math.random() * 1.1}s`);
+        const fallDistance = photoFrame ? photoFrame.clientHeight : window.innerHeight;
+        el.style.setProperty("--flower-fall-distance", `${fallDistance}px`);
+        el.style.setProperty("--flower-fall-mid", `${Math.round(fallDistance * 0.5)}px`);
+        el.style.setProperty("--flower-sway", `${sway}px`);
+        el.style.setProperty("--flower-sway-end", `${Math.round(sway * -0.35)}px`);
+        el.style.setProperty("--flower-half-rotation", `${Math.round((Math.random() - 0.5) * 540)}deg`);
+        el.style.setProperty("--flower-rotation", `${Math.round((Math.random() - 0.5) * 900)}deg`);
+        overlay.appendChild(el);
       }
+      (photoFrame || document.body).appendChild(overlay);
+      setTimeout(() => overlay.remove(), 7800);
       audioEngine.playSoftChime();
     }
 
     /* --- 8.5 BHAJAN SAGAR & SLEEP SOUNDS --- */
+    function getFilteredBhajans() {
+      const query = STATE.bhajanSearch.trim().toLowerCase();
+      return BHAJAN_LIBRARY
+        .map((track, index) => ({ track, index }))
+        .filter(({ track }) => {
+          const filterMatch = STATE.bhajanFilter === "All"
+            || (STATE.bhajanFilter === "Favourites" && isBhajanFavourite(track.id))
+            || track.deity.toLowerCase() === STATE.bhajanFilter.toLowerCase();
+          const searchMatch = !query
+            || track.titleEn.toLowerCase().includes(query)
+            || track.titleHi.toLowerCase().includes(query);
+          return filterMatch && searchMatch;
+        });
+    }
+
+    function isBhajanFavourite(id) {
+      return getProfile().favorites.includes(id);
+    }
+
+    function toggleBhajanFavourite(id) {
+      const favorites = getProfile().favorites;
+      const index = favorites.indexOf(id);
+      if (index >= 0) favorites.splice(index, 1);
+      else favorites.push(id);
+      saveState();
+      renderBhajanList();
+      updateBhajanPlayerPanel();
+    }
+
+    function setBhajanFilter(filter) {
+      STATE.bhajanFilter = filter;
+      document.querySelectorAll("[data-bhajan-filter]").forEach(button => {
+        const active = button.dataset.bhajanFilter === filter;
+        button.classList.toggle("btn-primary", active);
+        button.classList.toggle("btn-outline", !active);
+      });
+      renderBhajanList();
+    }
+
+    function setBhajanSearch(value) {
+      STATE.bhajanSearch = value;
+      renderBhajanList();
+    }
+
+    function renderBhajanList() {
+      const list = document.getElementById("bhajan-list");
+      const count = document.getElementById("bhajan-result-count");
+      if (!list) return;
+      const filtered = getFilteredBhajans();
+      if (count) count.textContent = `${filtered.length} bhajan${filtered.length === 1 ? "" : "s"}`;
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card-base p-6 text-center text-sm opacity-70">No bhajans match this filter.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(({ track, index }) => `
+        <div class="card-base p-4 flex items-center justify-between gap-3">
+          <button onclick="playTrack(${index})" class="min-w-0 text-left flex-1">
+            <div class="font-semibold truncate">${escapeHtml(track.titleEn)}</div>
+            <div class="font-devanagari text-sm opacity-80 truncate">${escapeHtml(track.titleHi)}</div>
+            <div class="text-xs opacity-70 mt-1">${escapeHtml(track.deity)} • ${escapeHtml(track.duration)}</div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="playTrack(${index})" class="btn-primary px-3 py-2 text-xs font-semibold" aria-label="Play ${escapeHtml(track.titleEn)}">▶ Play</button>
+            <button onclick="toggleBhajanFavourite('${escapeHtml(track.id)}')" class="px-2.5 py-2 rounded-lg border text-base ${isBhajanFavourite(track.id) ? "text-red-600" : ""}" style="border-color: var(--border);" aria-label="${isBhajanFavourite(track.id) ? "Remove from" : "Add to"} favourites">${isBhajanFavourite(track.id) ? "♥" : "♡"}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleBhajanVoice(voice) {
+      if (voice !== "male" && voice !== "female") return;
+      STATE.bhajanVoice = voice;
+      ensureBhajanPlayer();
+      if (STATE.ytPlayerReady && STATE.ytPlayer && STATE.ytPlayerSource === getBhajanSource(getCurrentBhajan())) {
+        if (STATE.isPlaying) STATE.ytPlayer.playVideo();
+      }
+      updateBhajanPlayerPanel();
+    }
+
+    function toggleBhajanRepeat() {
+      STATE.repeatMode = !STATE.repeatMode;
+      updateBhajanPlayerPanel();
+    }
+
+    function toggleBhajanLyrics() {
+      STATE.bhajanLyricsOpen = !STATE.bhajanLyricsOpen;
+      updateBhajanPlayerPanel();
+    }
+
+    function updateBhajanPlayerPanel() {
+      const track = getCurrentBhajan();
+      if (!track) return;
+      const source = getBhajanSource(track);
+      const sourceIsValid = isPlayableYouTubeId(source);
+      const bothVoices = Boolean(track.sources?.male?.trim() && track.sources?.female?.trim());
+      const title = document.getElementById("bhajan-player-title");
+      const subtitle = document.getElementById("bhajan-player-subtitle");
+      const status = document.getElementById("bhajan-player-status");
+      const voiceGroup = document.getElementById("bhajan-voice-toggle");
+      const repeatButton = document.getElementById("bhajan-repeat-btn");
+      const favouriteButton = document.getElementById("bhajan-favourite-btn");
+      const lyricsPanel = document.getElementById("bhajan-lyrics-panel");
+      const lyricsContent = document.getElementById("bhajan-lyrics-content");
+
+      if (title) title.textContent = track.titleEn;
+      if (subtitle) subtitle.textContent = `${track.titleHi} • ${track.deity} • ${track.duration}`;
+      if (status) {
+        status.textContent = !sourceIsValid
+          ? "YouTube ID coming soon"
+          : STATE.ytApiError || (!STATE.ytApiReady ? "Loading YouTube Player…" : STATE.isPlaying ? "Playing YouTube" : "YouTube ready");
+      }
+      if (voiceGroup) {
+        voiceGroup.classList.toggle("hidden", !bothVoices);
+        const male = document.getElementById("bhajan-male-btn");
+        const female = document.getElementById("bhajan-female-btn");
+        if (male) male.classList.toggle("btn-primary", STATE.bhajanVoice === "male");
+        if (female) female.classList.toggle("btn-primary", STATE.bhajanVoice === "female");
+      }
+      if (repeatButton) {
+        repeatButton.classList.toggle("btn-primary", STATE.repeatMode);
+        repeatButton.setAttribute("aria-pressed", String(STATE.repeatMode));
+      }
+      if (favouriteButton) {
+        const favourite = isBhajanFavourite(track.id);
+        favouriteButton.textContent = favourite ? "♥" : "♡";
+        favouriteButton.setAttribute("aria-label", favourite ? "Remove from favourites" : "Add to favourites");
+      }
+      if (lyricsContent) lyricsContent.innerHTML = escapeHtml(track.lyrics).replace(/\n/g, "<br>");
+      if (lyricsPanel) lyricsPanel.classList.toggle("hidden", !STATE.bhajanLyricsOpen);
+      ensureBhajanPlayer();
+    }
+
+    function initBhajanView() {
+      renderBhajanList();
+      updateBhajanPlayerPanel();
+      initializeBhajanPlayer();
+    }
+
     function renderBhajans() {
+      if (!STATE.bhajanCatalogLoaded) {
+        return `<div class="view-section"><div class="card-base p-6 text-center">Loading bhajan catalog…</div></div>`;
+      }
+      if (STATE.bhajanCatalogError) {
+        return `<div class="view-section"><div class="card-base p-6 text-center">
+          <div class="font-semibold">Bhajan catalog unavailable</div>
+          <p class="text-sm opacity-70 mt-2">${escapeHtml(STATE.bhajanCatalogError)}</p>
+        </div></div>`;
+      }
+      if (!BHAJAN_LIBRARY.length) {
+        return `<div class="view-section"><div class="card-base p-6 text-center">
+          <div class="font-semibold">No bhajans available</div>
+          <p class="text-sm opacity-70 mt-2">The catalog is empty.</p>
+        </div></div>`;
+      }
+      const track = getCurrentBhajan();
       return `
         <div class="view-section space-y-6">
           <div>
             <h1 class="font-serif-title text-2xl sm:text-3xl font-bold">🎵 <span data-i18n="bhajansTitle">Bhajan Sagar & Sleep Sounds</span></h1>
-            <p class="text-sm" style="color: var(--text-muted);" data-i18n="bhajansSub">Synthesized tanpura/Om tones & optional device voice synthesis.</p>
+            <p class="text-sm" style="color: var(--text-muted);" data-i18n="bhajansSub">Official YouTube devotional music with optional male/female voices.</p>
           </div>
 
-          <!-- Devotional Library -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            ${BHAJAN_LIBRARY.map((b, i) => `
-              <div class="card-base p-4 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="font-semibold truncate">${b.title}</div>
-                  <div class="text-xs opacity-75">${b.cat} • ${b.deity} • ${b.duration}</div>
-                  <div class="font-devanagari text-xs opacity-70 truncate mt-1">${b.text}</div>
+          <div id="bhajan-player-panel" class="card-base p-4 sm:p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div id="bhajan-player-title" class="font-semibold text-lg truncate">${escapeHtml(track.titleEn)}</div>
+                <div id="bhajan-player-subtitle" class="font-devanagari text-sm opacity-75 truncate">${escapeHtml(track.titleHi)} • ${escapeHtml(track.deity)} • ${escapeHtml(track.duration)}</div>
+              </div>
+              <button id="bhajan-favourite-btn" onclick="toggleBhajanFavourite('${escapeHtml(track.id)}')" class="px-3 py-2 rounded-lg border text-xl ${isBhajanFavourite(track.id) ? "text-red-600" : ""}" style="border-color: var(--border);" aria-label="Favourite">${isBhajanFavourite(track.id) ? "♥" : "♡"}</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-[minmax(0,320px)_1fr] gap-4 items-center">
+              <div id="youtube-player-host" class="w-full max-w-sm rounded-xl overflow-hidden" style="aspect-ratio: 16 / 9; background: var(--bg-soft);">
+                <div id="youtube-player"></div>
+              </div>
+              <div class="space-y-3">
+                <div id="bhajan-player-status" class="text-xs font-semibold" style="color: var(--accent-dark);">Loading YouTube Player…</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="prevTrack()" class="btn-outline px-3 py-2" title="Previous">⏮ Previous</button>
+                  <button onclick="togglePlayCurrent()" class="btn-primary px-4 py-2 font-semibold">▶ / ⏸</button>
+                  <button onclick="nextTrack()" class="btn-outline px-3 py-2" title="Next">Next ⏭</button>
+                  <button id="bhajan-repeat-btn" onclick="toggleBhajanRepeat()" class="btn-outline px-3 py-2" aria-pressed="false">🔁 Repeat</button>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button onclick="playTrack(${i})" class="btn-primary px-3 py-2 text-xs font-semibold">▶ Play</button>
-                  <button onclick="speakText(BHAJAN_LIBRARY[${i}].text, 'hi-IN', 0.85)" class="btn-outline px-2.5 py-2 text-xs" title="Read with Device TTS">🗣️</button>
+                <div id="bhajan-voice-toggle" class="${track.sources?.male?.trim() && track.sources?.female?.trim() ? "" : "hidden"} flex items-center gap-2">
+                  <span class="text-xs font-semibold opacity-70">Voice:</span>
+                  <button id="bhajan-male-btn" onclick="toggleBhajanVoice('male')" class="btn-outline px-3 py-1.5 text-xs">Male</button>
+                  <button id="bhajan-female-btn" onclick="toggleBhajanVoice('female')" class="btn-outline px-3 py-1.5 text-xs">Female</button>
+                </div>
+                <div>
+                  <button onclick="toggleBhajanLyrics()" class="btn-outline px-3 py-2 text-xs font-semibold">📖 Sanskrit / Hindi Lyrics</button>
+                  <div id="bhajan-lyrics-panel" class="hidden mt-3 card-soft p-4">
+                    <div id="bhajan-lyrics-content" class="font-devanagari text-sm whitespace-pre-line leading-relaxed">${escapeHtml(track.lyrics)}</div>
+                  </div>
                 </div>
               </div>
-            `).join("")}
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif-title text-xl font-bold">Devotional Library</h2>
+                <div id="bhajan-result-count" class="text-xs opacity-70"></div>
+              </div>
+              <input id="bhajan-search" type="search" value="${escapeHtml(STATE.bhajanSearch)}" oninput="setBhajanSearch(this.value)" placeholder="Search English or Hindi title…" class="w-full sm:w-72 p-2.5 rounded-xl border text-sm" style="background: var(--bg-soft); border-color: var(--border);" />
+            </div>
+            <div class="flex gap-2 overflow-x-auto pb-1">
+              ${["All", "Favourites", "Hanuman", "Ram", "Krishna", "Shiva", "Durga", "Ganesh", "Vishnu", "Mantra", "Aarti"].map(filter => `
+                <button data-bhajan-filter="${filter}" onclick="setBhajanFilter('${filter}')" class="${STATE.bhajanFilter === filter ? "btn-primary" : "btn-outline"} px-3 py-1.5 rounded-full text-xs font-semibold shrink-0">${filter}</button>
+              `).join("")}
+            </div>
+            <div id="bhajan-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
           </div>
 
           <!-- Sleep & Relaxation Sound Mixer -->
@@ -2480,6 +3085,8 @@
 
     async function initAuth() {
       applyPreferences();
+      loadYouTubeApi();
+      await loadBhajanCatalog();
       navigate("home");
       try {
         const response = await fetch("/api/auth/me", { cache: "no-store" });

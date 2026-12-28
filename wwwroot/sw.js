@@ -1,5 +1,14 @@
-const CACHE = "sanatan-shell-v2";
-const SHELL = ["/", "/index.html", "/manifest.json", "/manifest.webmanifest", "/icon.svg"];
+const CACHE = "sanatan-shell-v3";
+const SHELL = [
+  "/",
+  "/index.html",
+  "/offline.html",
+  "/manifest.json",
+  "/icon.svg",
+  "/icon-192.png",
+  "/icon-512.png",
+  "/icon-maskable-512.png"
+];
 const CACHEABLE_EXTERNAL = [
   "https://cdn.tailwindcss.com",
   "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Yatra+One&display=swap"
@@ -41,6 +50,13 @@ self.addEventListener("fetch", event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then(cached => cached || caches.match("/index.html")))
+      .catch(() =>
+        caches.match(event.request).then(cached =>
+          cached ||
+          (event.request.mode === "navigate"
+            ? caches.match("/offline.html")
+            : caches.match("/index.html"))
+        )
+      )
   );
 });

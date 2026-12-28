@@ -8,7 +8,7 @@ RUN dotnet publish "Sanatan.Web.csproj" -c Release -o /app/publish /p:UseAppHost
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080
-ENV ConnectionStrings__SanatanDb="Data Source=/app/data/sanatan.db"
+ENV Storage__Path=/app/data
 EXPOSE 8080
 COPY --from=build /app/publish .
 RUN mkdir -p /app/data && chown -R $APP_UID:$APP_UID /app/data

@@ -5,6 +5,7 @@ using System.Threading.RateLimiting;
 using AspNet.Security.OAuth.Apple;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
@@ -13,8 +14,25 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var storagePath = builder.Configuration["Storage:Path"];
+var dataProtection = builder.Services.AddDataProtection()
+    .SetApplicationName("Sanatan.Web");
+if (!string.IsNullOrWhiteSpace(storagePath))
+{
+    storagePath = Path.GetFullPath(storagePath);
+    Directory.CreateDirectory(storagePath);
+    var keyPath = Path.Combine(storagePath, "keys");
+    Directory.CreateDirectory(keyPath);
+    dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keyPath));
+}
+
 builder.Services.AddDbContext<SanatanDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("SanatanDb")));
+{
+    var connectionString = !string.IsNullOrWhiteSpace(storagePath)
+        ? $"Data Source={Path.Combine(storagePath, "sanatan.db")}"
+        : builder.Configuration.GetConnectionString("SanatanDb");
+    options.UseSqlite(connectionString);
+});
 builder.Services.AddSingleton<PasswordHasher<SanatanUser>>();
 builder.Services.AddSingleton<LivePresenceService>();
 builder.Services.AddSignalR();
@@ -101,6 +119,12 @@ builder.Services.AddRateLimiter(options =>
     {
         limiter.PermitLimit = 60;
         limiter.Window = TimeSpan.FromMinutes(1);
+        limiter.QueueLimit = 0;
+    });
+    options.AddFixedWindowLimiter("account-deletion", limiter =>
+    {
+        limiter.PermitLimit = 5;
+        limiter.Window = TimeSpan.FromMinutes(10);
         limiter.QueueLimit = 0;
     });
 });
@@ -299,6 +323,28 @@ app.MapPost("/api/auth/logout", async (HttpContext context) =>
     return Results.Ok(new { status = "signed out" });
 });
 
+app.MapDelete("/api/auth/account", async (
+    HttpContext context,
+    SanatanDbContext db) =>
+{
+    var id = context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    if (!int.TryParse(id, out var userId))
+    {
+        return Results.Unauthorized();
+    }
+
+    var user = await db.Users.FindAsync(userId);
+    if (user is null)
+    {
+        return Results.Unauthorized();
+    }
+
+    db.Users.Remove(user);
+    await db.SaveChangesAsync();
+    await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+    return Results.NoContent();
+}).RequireAuthorization().RequireRateLimiting("account-deletion");
+
 app.MapGet("/api/auth/providers", () => Results.Ok(new
 {
     google = googleConfigured,
@@ -423,6 +469,28 @@ app.MapGet("/api/health", () => Results.Ok(new
 }));
 
 app.MapHealthChecks("/health");
+
+var assetLinkFingerprints = builder.Configuration
+    .GetSection("DigitalAssetLinks:Sha256Fingerprints")
+    .Get<string[]>() ?? [];
+
+app.MapGet("/.well-known/assetlinks.json", () => Results.Json(new[]
+{
+    new
+    {
+        relation = new[] { "delegate_permission/common.handle_all_urls" },
+        target = new
+        {
+            @namespace = "android_app",
+            package_name = "com.jharishav99.sanatan",
+            sha256_cert_fingerprints = assetLinkFingerprints
+                .Where(fingerprint => !string.IsNullOrWhiteSpace(fingerprint))
+                .Select(fingerprint => fingerprint.Trim())
+                .ToArray()
+        }
+    }
+}));
+
 app.MapFallbackToFile("/index.html");
 
 app.Run();

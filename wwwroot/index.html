@@ -385,18 +385,19 @@
         <button id="auth-submit" type="submit" class="btn-primary w-full px-4 py-3 font-semibold">Sign In</button>
       </form>
 
-      <div class="flex items-center gap-3 text-xs opacity-70">
+      <div id="external-auth-divider" class="hidden flex items-center gap-3 text-xs opacity-70">
         <div class="h-px flex-1" style="background: var(--border);"></div>
         <span>or continue with</span>
         <div class="h-px flex-1" style="background: var(--border);"></div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <button id="google-auth-btn" onclick="startExternalAuth('google')" class="btn-outline px-3 py-3 font-semibold text-sm">G Google</button>
-        <button id="apple-auth-btn" onclick="startExternalAuth('apple')" class="btn-outline px-3 py-3 font-semibold text-sm"> Apple</button>
+      <div id="external-auth-buttons" class="hidden grid grid-cols-2 gap-3">
+        <button id="google-auth-btn" onclick="startExternalAuth('google')" class="hidden btn-outline px-3 py-3 font-semibold text-sm">G Google</button>
+        <button id="apple-auth-btn" onclick="startExternalAuth('apple')" class="hidden btn-outline px-3 py-3 font-semibold text-sm"> Apple</button>
       </div>
 
       <p id="auth-status" class="text-sm text-center min-h-5" style="color: var(--text-muted);" role="status"></p>
+      <p class="text-xs text-center"><a href="/privacy.html" class="underline" style="color: var(--accent-dark);">Privacy information</a></p>
     </div>
   </div>
 
@@ -2919,6 +2920,10 @@
               ${authUser ? `Logout ${authUser.displayName || authUser.email}` : "Sign In"}
             </button>
           </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+            <a href="/privacy.html" class="underline" style="color: var(--accent-dark);">Privacy information</a>
+            ${authUser ? `<button onclick="confirmDeleteAccount()" class="px-3 py-2 rounded-lg border text-red-700 font-semibold" style="border-color: var(--border);">Delete account</button>` : ""}
+          </div>
 
           <!-- Personal Stats Summary -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
@@ -3061,10 +3066,11 @@
         const providers = await fetch("/api/auth/providers", { cache: "no-store" }).then(response => response.json());
         const googleButton = document.getElementById("google-auth-btn");
         const appleButton = document.getElementById("apple-auth-btn");
-        googleButton.disabled = !providers.google;
-        appleButton.disabled = !providers.apple;
-        googleButton.title = providers.google ? "Sign in with Google" : "Google sign-in is not configured";
-        appleButton.title = providers.apple ? "Sign in with Apple" : "Apple sign-in is not configured";
+        googleButton.classList.toggle("hidden", !providers.google);
+        appleButton.classList.toggle("hidden", !providers.apple);
+        const hasProvider = Boolean(providers.google || providers.apple);
+        document.getElementById("external-auth-buttons").classList.toggle("hidden", !hasProvider);
+        document.getElementById("external-auth-divider").classList.toggle("hidden", !hasProvider);
       } catch {
         document.getElementById("auth-status").textContent = "Could not load sign-in options.";
       }
@@ -3113,6 +3119,29 @@
         authUser = null;
         updateProfileAuthButton();
         showToast("Signed out. Local SANATAN data remains on this device.");
+      }
+    }
+
+    async function confirmDeleteAccount() {
+      if (!authUser) return;
+      const confirmed = window.confirm(
+        "Permanently delete your SANATAN account? This removes your server account and signs you out. It cannot be undone."
+      );
+      if (!confirmed) return;
+
+      try {
+        const response = await fetch("/api/auth/account", { method: "DELETE" });
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          showToast(data.error || "Account deletion failed. Please try again.");
+          return;
+        }
+        authUser = null;
+        updateProfileAuthButton();
+        showToast("Your account was permanently deleted.");
+        renderView();
+      } catch {
+        showToast("Could not reach the server. Account deletion was not completed.");
       }
     }
 
